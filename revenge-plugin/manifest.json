@@ -1,0 +1,15 @@
+{
+ "name": "Regretdances Audio Grabber",
+ "description": "汇总 Sound Downloader 机器人回复里的音频 CDN 链接，一键复制成 id + url 列表（Regretdances 项目配套）",
+ "authors": [
+  {
+   "name": "Jskfhggjxu",
+   "id": "0"
+  }
+ ],
+ "main": "index.js",
+ "vendetta": {
+  "icon": "ic_download_24px"
+ },
+ "hash": "da811fb45796506aba1eeaed310b3f6a159c56136f6bc11b29ea09672b38a97c"
+}
