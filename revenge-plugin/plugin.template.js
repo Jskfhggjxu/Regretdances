@@ -8,6 +8,7 @@
 (function (d) {
 	"use strict";
 
+	var BUILD = "1.2";
 	var DIAG = [];
 	var LOAD_ERR = null;
 	var RUNTIME = null;
@@ -61,6 +62,48 @@
 			var icon = null;
 			try { icon = a && a.getAssetIDByName ? a.getAssetIDByName("ic_download_24px") : null; } catch (e) { }
 			if (icon) t.showToast(msg, icon); else t.showToast(msg);
+		} catch (e) { }
+	}
+
+	// ---------- 自证：让插件在无 logs 的客户端里"喊"出来 ----------
+	var PROOFED = {};
+	function diagText(tag) {
+		var lines = ["build=" + BUILD, "stage=" + tag];
+		for (var i = 0; i < DIAG.length; i++) lines.push(DIAG[i]);
+		if (LOAD_ERR) lines.push("ERR=" + LOAD_ERR);
+		return lines.join("\n");
+	}
+
+	function proofOfLife(tag) {
+		if (PROOFED[tag]) return;
+		PROOFED[tag] = true;
+		var text = diagText(tag);
+		// 1) Revenge 的 alerts API
+		try {
+			var alerts = NS("ui.alerts");
+			if (alerts && typeof alerts.showConfirmationAlert === "function") {
+				alerts.showConfirmationAlert({
+					title: "Regretdances 自证",
+					content: text,
+					confirmText: "好",
+					onConfirm: function () { }
+				});
+				return;
+			}
+		} catch (e) { }
+		// 2) React Native 的 Alert
+		try {
+			var u = ui();
+			if (u.RN && u.RN.Alert && u.RN.Alert.alert) {
+				u.RN.Alert.alert("Regretdances 自证", text);
+				return;
+			}
+		} catch (e) { }
+		// 3) 兜底：塞进剪贴板，用户直接粘贴发给作者
+		try {
+			var common = NS("metro.common");
+			var C = (common && common.Clipboard) || null;
+			if (C && C.setString) { C.setString(text); return; }
 		} catch (e) { }
 	}
 
@@ -287,7 +330,7 @@
 		for (var i = 0; i < DIAG.length; i++) {
 			children.push(E(RN.Text, { key: "dg" + i, style: STY.mono }, DIAG[i]));
 		}
-		children.push(E(RN.Text, { key: "dgv", style: STY.mono }, "build=1.1 capture=" + CAPTURED_COUNT + " unpatched=" + unpatchCount()));
+		children.push(E(RN.Text, { key: "dgv", style: STY.mono }, "build=" + BUILD + " capture=" + CAPTURED_COUNT + " unpatched=" + unpatchCount()));
 
 		return E(RN.ScrollView, { style: { flex: 1 } }, E(RN.View, { style: STY.wrap }, children));
 	}
@@ -316,6 +359,7 @@
 	function safeLoad() {
 		try {
 			if (!RUNTIME) resolveRuntime();
+			note("stage", "onLoad-enter");
 			var metro = NS("metro");
 			var patcher = NS("patcher");
 			var common = NS("metro.common");
@@ -335,6 +379,7 @@
 			}
 			try { setTimeout(function () { scanChannel(); }, 900); } catch (e) { }
 			registerCommands();
+			proofOfLife("onLoad");
 			// 自证：加载成功必弹一次（用于判断"没加载"还是"扳手检测不到"）
 			try { setTimeout(function () { toast("Regretdances 音频抓取已加载 ✓"); }, 1200); } catch (e) { }
 		} catch (e) {
@@ -390,5 +435,7 @@
 	try { Object.defineProperty(d, "__esModule", { value: true }); } catch (e) { }
 	try { if (typeof module !== "undefined" && module) module.exports = d; } catch (e) { }
 	try { if (typeof exports !== "undefined" && exports && exports !== d) { exports.default = API; exports.settings = Settings; exports.onLoad = safeLoad; exports.onUnload = safeUnload; } } catch (e) { }
+	// 模块求值成功就在 3 秒后自证（若加载器没调 onLoad 也能看到 —— 会显示 stage=eval）
+	try { setTimeout(function () { proofOfLife("eval"); }, 3000); } catch (e) { }
 	return d;
 })({});
