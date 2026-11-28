@@ -13,7 +13,7 @@
 
 ```
 Dances/<名字>.txt      172 个表情关键帧（共 36.2MB / 36266 帧 / 20.1 分钟素材）
-Default Settings/      Idle Walk Run Jump Fall 5 个基础动作
+Default Settings/      Idle Walk Run Jump Fall 5 个基础动作（Regretevator 原版）
 Musics/                ← 音乐占位，暂空（见"音乐"）
 lib/                   CustomToolBarForMobile.lua (Satchel 手机版工具条)
 manifest/dances.json   唯一数据源（名字/文件/帧数/时长/循环起点/speed/volume/音乐占位）
@@ -65,6 +65,21 @@ dist/Regretdances.lua  构建产物 → 这就是要执行的脚本
 - `LoopStart`：`Continue`（前奏，只播一次）+ `Loop`（主体）拼接的表情，回绕时跳回 `LoopStart` 而不是 0。
 - 卸载：`_G.RegretdancesUnload()`；聊天 `-sync <名字>` 可同步给同房间的人。
 
+### 移动动画（Regretevator 原版 + 速度驱动）
+
+| 动作 | AnimationId | 时长 |
+|---|---|---|
+| idle | `13989672454` | 1.70s |
+| walk | `125127664887284` | 0.93s |
+| run | `14884520229` | 0.60s |
+| jump | `17562837166` | 0.27s |
+| fall | `17562837963` | 1.00s |
+
+实测（`Animator:LoadAnimation` 钩子）：**walk 在速度 27.4 触发、run 在 51.4 触发** →
+是两条独立动画 + 阈值硬切，不是单动画改 `PlaybackSpeed`。因此运行时取 `RunThreshold = 32`
+（2× 基础速度）、并把步幅按 `speed/16` 缩放（`0.65~2.5`）避免滑步。
+速度来源是**真实角色**的 `HumanoidRootPart` 水平速度（dummy 自身不产生位移，读它的 `MoveDirection` 恒为 0）。
+
 ## 音乐
 
 `manifest/dances.json` 的 `music` 字段已记录每个表情在游戏内的原版音效资源 id（`soundAssetId`，共 160 条），
@@ -86,7 +101,6 @@ python3 tools/validate.py .     # 校验 Dances/*.txt（格式 + 帧数 + 时长
 
 - `box`（DevOnly）动画资源 `130223734185133` 抓取失败，暂缺。
 - 极短表情待人工复核：`float debug`(2 帧)、`Stomping`(0.2s)、`Parrot Party`/`Barrage`/`Sixty Seventh`(0.27s)。
-- 默认动作仍是 Noya 版本，待换成 Regretevator 原版（并做速度驱动的 Walk↔Run 混合）。
 - 音效未导出（占位）。
 
 ## 致谢

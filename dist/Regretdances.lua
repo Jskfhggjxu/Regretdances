@@ -19,6 +19,15 @@ local StarterGui = game:GetService("StarterGui")
 local CoreGui = game:GetService("CoreGui")
 local Players = game:GetService("Players")
 
+-- Regretevator 移动动画实测：walk 在速度 27.4 触发、run 在 51.4 触发（两条独立动画 + 阈值切换，不是单动画改速度）
+-- 阈值取 32（= 2x 基础 WalkSpeed）落在两者之间；步幅按速度缩放，避免快速移动时滑步。
+local Config = {
+	RunThreshold = 32,
+	StrideBase = 16,
+	StrideMin = 0.65,
+	StrideMax = 2.5,
+}
+
 local Connections = {}
 local ToolConnections = {}
 
@@ -3901,9 +3910,15 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 		end
 	else
 		lerpSpeed = 0.4
-		local moveDir = fakeHumanoid.MoveDirection
-		local state = fakeHumanoid:GetState()
-		local rootVelY = rootPart.Velocity.Y
+		-- 用"真实角色"的速度/状态驱动：dummy 自身不产生位移，读它的 MoveDirection 永远是 0
+		local realHum = originalCharacter and originalCharacter:FindFirstChildOfClass("Humanoid")
+		local realRoot = originalCharacter and originalCharacter.HumanoidRootPart
+		local moveDir = realHum and realHum.MoveDirection or Vector3.zero
+		local horizVel = realRoot and Vector3.new(realRoot.Velocity.X, 0, realRoot.Velocity.Z).Magnitude or 0
+		local dummyVel = rootPart and Vector3.new(rootPart.Velocity.X, 0, rootPart.Velocity.Z).Magnitude or 0
+		local speed = math.max(horizVel, dummyVel, (moveDir.Magnitude > 0.05 and realHum) and realHum.WalkSpeed or 0)
+		local state = (realHum and realHum:GetState()) or fakeHumanoid:GetState()
+		local rootVelY = (realRoot and realRoot.Velocity.Y) or rootPart.Velocity.Y
 		local currentAnimData
 		local currentTime = 0
 		if state == Enum.HumanoidStateType.Jumping or (state == Enum.HumanoidStateType.Freefall and rootVelY > 0.1) then
@@ -3912,15 +3927,16 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 		elseif state == Enum.HumanoidStateType.Freefall and rootVelY <= 0.1 then
 			fallTime = (fallTime + dt * DefaultAnims.Fall.Speed) % DefaultAnims.Fall.MaxTime
 			currentAnimData, currentTime = DefaultAnims.Fall, fallTime
-		elseif moveDir.Magnitude < 0.1 then
+		elseif speed < 0.75 then
 			idleTime = (idleTime + dt * DefaultAnims.Idle.Speed) % DefaultAnims.Idle.MaxTime
 			walkTime, runTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Idle, idleTime
 		else
-			if isRunning then
-				runTime = (runTime + dt * DefaultAnims.Run.Speed) % DefaultAnims.Run.MaxTime
+			local stride = math.clamp(speed / Config.StrideBase, Config.StrideMin, Config.StrideMax)
+			if isRunning or speed >= Config.RunThreshold then
+				runTime = (runTime + dt * stride * DefaultAnims.Run.Speed) % DefaultAnims.Run.MaxTime
 				walkTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Run, runTime
 			else
-				walkTime = (walkTime + dt * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
+				walkTime = (walkTime + dt * stride * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
 				runTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
 			end
 		end

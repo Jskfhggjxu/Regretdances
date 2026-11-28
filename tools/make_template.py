@@ -143,6 +143,81 @@ end)
         "equip lazy load",
     )
 
+    # ---- 6b. 移动动画: 速度驱动 Walk/Run（Regretevator 原版行为） ----
+    s = rep(
+        s,
+        'local Players = game:GetService("Players")',
+        '''local Players = game:GetService("Players")
+
+-- Regretevator 移动动画实测：walk 在速度 27.4 触发、run 在 51.4 触发（两条独立动画 + 阈值切换，不是单动画改速度）
+-- 阈值取 32（= 2x 基础 WalkSpeed）落在两者之间；步幅按速度缩放，避免快速移动时滑步。
+local Config = {
+\tRunThreshold = 32,
+\tStrideBase = 16,
+\tStrideMin = 0.65,
+\tStrideMax = 2.5,
+}''',
+        "config block",
+    )
+
+    s = rep(
+        s,
+        """\t\tlocal moveDir = fakeHumanoid.MoveDirection
+\t\tlocal state = fakeHumanoid:GetState()
+\t\tlocal rootVelY = rootPart.Velocity.Y
+\t\tlocal currentAnimData
+\t\tlocal currentTime = 0
+\t\tif state == Enum.HumanoidStateType.Jumping or (state == Enum.HumanoidStateType.Freefall and rootVelY > 0.1) then
+\t\t\tjumpTime = (jumpTime + dt * DefaultAnims.Jump.Speed) % DefaultAnims.Jump.MaxTime
+\t\t\tcurrentAnimData, currentTime = DefaultAnims.Jump, jumpTime
+\t\telseif state == Enum.HumanoidStateType.Freefall and rootVelY <= 0.1 then
+\t\t\tfallTime = (fallTime + dt * DefaultAnims.Fall.Speed) % DefaultAnims.Fall.MaxTime
+\t\t\tcurrentAnimData, currentTime = DefaultAnims.Fall, fallTime
+\t\telseif moveDir.Magnitude < 0.1 then
+\t\t\tidleTime = (idleTime + dt * DefaultAnims.Idle.Speed) % DefaultAnims.Idle.MaxTime
+\t\t\twalkTime, runTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Idle, idleTime
+\t\telse
+\t\t\tif isRunning then
+\t\t\t\trunTime = (runTime + dt * DefaultAnims.Run.Speed) % DefaultAnims.Run.MaxTime
+\t\t\t\twalkTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Run, runTime
+\t\t\telse
+\t\t\t\twalkTime = (walkTime + dt * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
+\t\t\t\trunTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
+\t\t\tend
+\t\tend""",
+        """\t\t-- 用"真实角色"的速度/状态驱动：dummy 自身不产生位移，读它的 MoveDirection 永远是 0
+\t\tlocal realHum = originalCharacter and originalCharacter:FindFirstChildOfClass("Humanoid")
+\t\tlocal realRoot = originalCharacter and originalCharacter.HumanoidRootPart
+\t\tlocal moveDir = realHum and realHum.MoveDirection or Vector3.zero
+\t\tlocal horizVel = realRoot and Vector3.new(realRoot.Velocity.X, 0, realRoot.Velocity.Z).Magnitude or 0
+\t\tlocal dummyVel = rootPart and Vector3.new(rootPart.Velocity.X, 0, rootPart.Velocity.Z).Magnitude or 0
+\t\tlocal speed = math.max(horizVel, dummyVel, (moveDir.Magnitude > 0.05 and realHum) and realHum.WalkSpeed or 0)
+\t\tlocal state = (realHum and realHum:GetState()) or fakeHumanoid:GetState()
+\t\tlocal rootVelY = (realRoot and realRoot.Velocity.Y) or rootPart.Velocity.Y
+\t\tlocal currentAnimData
+\t\tlocal currentTime = 0
+\t\tif state == Enum.HumanoidStateType.Jumping or (state == Enum.HumanoidStateType.Freefall and rootVelY > 0.1) then
+\t\t\tjumpTime = (jumpTime + dt * DefaultAnims.Jump.Speed) % DefaultAnims.Jump.MaxTime
+\t\t\tcurrentAnimData, currentTime = DefaultAnims.Jump, jumpTime
+\t\telseif state == Enum.HumanoidStateType.Freefall and rootVelY <= 0.1 then
+\t\t\tfallTime = (fallTime + dt * DefaultAnims.Fall.Speed) % DefaultAnims.Fall.MaxTime
+\t\t\tcurrentAnimData, currentTime = DefaultAnims.Fall, fallTime
+\t\telseif speed < 0.75 then
+\t\t\tidleTime = (idleTime + dt * DefaultAnims.Idle.Speed) % DefaultAnims.Idle.MaxTime
+\t\t\twalkTime, runTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Idle, idleTime
+\t\telse
+\t\t\tlocal stride = math.clamp(speed / Config.StrideBase, Config.StrideMin, Config.StrideMax)
+\t\t\tif isRunning or speed >= Config.RunThreshold then
+\t\t\t\trunTime = (runTime + dt * stride * DefaultAnims.Run.Speed) % DefaultAnims.Run.MaxTime
+\t\t\t\twalkTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Run, runTime
+\t\t\telse
+\t\t\t\twalkTime = (walkTime + dt * stride * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
+\t\t\t\trunTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
+\t\t\tend
+\t\tend""",
+        "velocity driven locomotion",
+    )
+
     # ---- 7. 头部注释 ----
     s = ("-- Regretdances | Regretevator 全表情客户端跳舞 + Noya 复现通道\n"
          "-- 动画数据: github.com/Jskfhggjxu/Regretdances (30fps, Noya keyframe 格式)\n"
