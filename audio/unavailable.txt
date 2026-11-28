@@ -1,0 +1,2 @@
+# 音频因「仅所有者 place」权限限制无法获取 -> 对应表情导出为无音频动作（客户端 MusicAsset="" 静音，只播动作）
+131529772784697 Funky Unc — https://www.roblox.com/library/131529772784697

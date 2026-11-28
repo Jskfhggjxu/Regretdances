@@ -14,11 +14,12 @@
 ```
 Dances/<名字>.txt      172 个表情关键帧（共 36.2MB / 36266 帧 / 20.1 分钟素材）
 Default Settings/      Idle Walk Run Jump Fall 5 个基础动作（Regretevator 原版）
-Musics/                ← 音乐占位，暂空（见"音乐"）
+Musics/                136 个原版表情音乐 mp3（69MB，见"音乐"）
 lib/                   CustomToolBarForMobile.lua (Satchel 手机版工具条)
-manifest/dances.json   唯一数据源（名字/文件/帧数/时长/循环起点/speed/volume/音乐占位）
+manifest/dances.json   唯一数据源（名字/文件/帧数/时长/循环起点/speed/volume/音乐 url）
+audio/                 ids.txt / map.json / unavailable.txt / links.txt（下载用）
 raw/                   导出的原始清单与统计（emotes.json / meta.json）
-tools/                 gen_manifest.py / build.py / make_template.py / validate.py
+tools/                 gen_manifest.py / build.py / make_template.py / validate.py / fetch_audio.py
 template/              客户端脚本模板（由 FeNoyaDances.lua 改造）
 dist/Regretdances.lua  构建产物 → 这就是要执行的脚本
 ```
@@ -93,9 +94,17 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/Regretdanc
 
 ## 音乐
 
-`manifest/dances.json` 的 `music` 字段已记录每个表情在游戏内的原版音效资源 id（`soundAssetId`，共 160 条），
-但**暂不导出音频**：`music.url` 为空 → 构建时 `MusicAsset = ""` → 不下载、不播放、不参与循环计时。
-补齐时只需把 mp3 放进 `Musics/`、把 `music.url` 填上并调 `music.skip/end`，重跑 `build.py`，客户端逻辑不动。
+**已导出**。每个表情在游戏内原本就有独立的 `SoundId`，共 133 个唯一音频（132 个已获取，69MB）：
+
+- 音频来自游戏作者上传的资源，属**仅所有者 place** 可用，因此从 Discord 频道按 id 批量抓取（`tools/fetch_audio.py`）。
+- 落地为 `Musics/<表情名>.mp3`，与关键帧同名；共用同一音效的 4 组表情各存一份
+  （Floss / Floss 2、Oppa Finger Style / Gangnam Style、ITSUDEMO ×2、THERE'S TWO ×2）。
+- manifest 里回填 `music.url` → 构建成 `MusicAsset`；客户端**装备该 Tool 时才下载这一个 mp3**，不预取。
+- `Funky Unc` 的音效（`131529772784697`）因权限拿不到，导出为**无音频动作**：
+  `music.url = ""` + `music.unavailable = true`，记录在 `audio/unavailable.txt`，
+  重跑下载器时会自动跳过、不再报缺。
+- 游戏里本身没有音效的 35 个表情（Dab / Slow Clap / Stomping 等）同样 `MusicAsset = ""`，只播动作。
+- `music.skip` / `music.end` 可做节拍对齐（秒）；默认 `skip=0`、`end=null`（播完整曲），手工值会被下载器保留。
 
 ## 重新生成
 

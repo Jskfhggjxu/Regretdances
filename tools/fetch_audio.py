@@ -23,6 +23,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINKS = os.path.join(ROOT, "audio", "links.txt")
 MAP = os.path.join(ROOT, "audio", "map.json")
+UNAVAIL = os.path.join(ROOT, "audio", "unavailable.txt")
 MAN = os.path.join(ROOT, "manifest", "dances.json")
 MUSICS = os.path.join(ROOT, "Musics")
 REPO = "Jskfhggjxu/Regretdances"
@@ -54,7 +55,7 @@ def read_links():
         if len(parts) != 2 or not parts[0].isdigit():
             bad.append(line[:60])
             continue
-        out[parts[0]] = parts[1].strip()
+        out[parts[0]] = parts[1].strip().rstrip("&").strip()
     if bad:
         print(f"跳过 {len(bad)} 行无法解析: {bad[:3]}")
     return out
@@ -64,6 +65,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--only", type=int, default=0)
+    ap.add_argument("--force", action="store_true", help="已存在也重新下载")
     args = ap.parse_args()
 
     links = read_links()
@@ -76,6 +78,24 @@ def main():
         sid = (e.get("music") or {}).get("soundAssetId")
         if sid:
             by_id.setdefault(str(int(sid)), []).append(e)
+
+    # 所有者权限拿不到的音频: 明确标记为无音频（客户端 MusicAsset="" 走静音）
+    unavail = {}
+    if os.path.exists(UNAVAIL):
+        for ln in open(UNAVAIL, encoding="utf-8"):
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            p = ln.split(None, 1)
+            unavail[p[0]] = p[1] if len(p) > 1 else "音频仅所有者可用"
+    for sid in list(by_id):
+        if sid in unavail:
+            for e in by_id.pop(sid):
+                mus = e.setdefault("music", {})
+                mus["url"] = ""
+                mus["unavailable"] = True
+                mus["note"] = unavail[sid]
+            print(f"  跳过 {sid}（{unavail[sid]}）-> 该表情导出为无音频动作")
 
     have = [i for i in by_id if i in links]
     miss = [i for i in by_id if i not in links]
@@ -91,7 +111,21 @@ def main():
     os.makedirs(MUSICS, exist_ok=True)
     ok, failed, bytes_total = 0, [], 0
     todo = have[: args.only] if args.only else have
+    skipped = 0
     for n, sid in enumerate(todo, 1):
+        names = [os.path.splitext(e["file"])[0] + ".mp3" for e in by_id[sid]]
+        have_all = all(
+            os.path.exists(os.path.join(MUSICS, nm)) and os.path.getsize(os.path.join(MUSICS, nm)) > 10240
+            for nm in names
+        )
+        if have_all and not args.force:  # 已经下过 -> 只回填 manifest, 不重复拉
+            for e, nm in zip(by_id[sid], names):
+                mus = e.setdefault("music", {})
+                mus["url"] = f"https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/Musics/" + urllib.parse.quote(nm, safe="")
+                mus.setdefault("skip", 0)
+            ok += 1
+            skipped += 1
+            continue
         url = links[sid]
         try:
             req = urllib.request.Request(url, headers=UA)
