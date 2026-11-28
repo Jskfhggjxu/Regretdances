@@ -13,17 +13,19 @@
 
 ## 安装
 
-1. 先复制这个地址（末尾不要带 `/manifest.json`）：
+1. 先复制这个**目录地址**（不要带 `/manifest.json`，也不要结尾斜杠）：
 
    ```
    https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/revenge-plugin
    ```
 
+   客户端会把地址当目录，自己拼 `/manifest.json` 去取清单。
+
 2. Discord → 设置 → **Revenge** → **Plugins** → `+` → **Import from clipboard** → **Install**。
 3. 启用插件，点齿轮进设置页。
 
-> 若目录地址装不上，改用清单直链：
-> `https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/revenge-plugin/manifest.json`
+> 踩过的坑：直接把 `.../revenge-plugin/manifest.json` 粘进去会失败——客户端会把它当目录，
+> 拼成 `.../manifest.json/manifest.json` 然后 404。
 
 ## 使用流程
 
