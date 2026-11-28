@@ -27,6 +27,14 @@
 > 踩过的坑：直接把 `.../revenge-plugin/manifest.json` 粘进去会失败——客户端会把它当目录，
 > 拼成 `.../manifest.json/manifest.json` 然后 404。
 
+## 资源下载频道
+
+机器人频道（Regretevator 音频实际在 Discord 上的下载位置）：
+
+```
+https://discord.com/channels/1372874723364442184/1576175459916447905
+```
+
 ## 使用流程
 
 1. 设置页先确认 `0 / 133`。
