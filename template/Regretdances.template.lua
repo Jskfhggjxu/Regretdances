@@ -177,12 +177,18 @@ local function ensureDanceLoaded(danceData)
 	if danceData.MusicAsset and danceData.MusicAsset ~= "" then
 		safeDownload(folder3 .. "/" .. danceData.MusicFileName, danceData.MusicAsset, danceData.MusicFileName)
 	end
+	if danceData.LoopMusicAsset and danceData.LoopMusicAsset ~= "" then
+		safeDownload(folder3 .. "/" .. danceData.LoopMusicFileName, danceData.LoopMusicAsset, danceData.LoopMusicFileName)
+	end
 	return loadKeyframes(path, danceData)
 end
 
 
 for _, danceData in ipairs(Dances) do
 	danceData.AudioPath = folder3 .. "/" .. danceData.MusicFileName
+	if danceData.LoopMusicFileName and danceData.LoopMusicFileName ~= "" then
+		danceData.LoopAudioPath = folder3 .. "/" .. danceData.LoopMusicFileName
+	end
 end
 
 for _, animData in pairs(DefaultAnims) do
@@ -245,9 +251,34 @@ local function fadeOutOrig(snd)
 	end)
 end
 
+-- 两段音效表情: 前奏音播完 -> 接上循环音轨, 由 Sound.Looped 自己无缝循环
+local function startLoopMusic(danceData)
+	if danceData.LoopSoundObj and danceData.LoopSoundObj.Parent then return danceData.LoopSoundObj end
+	if not getasset or not danceData.LoopAudioPath or not isfile(danceData.LoopAudioPath) then return nil end
+	local snd = Instance.new("Sound")
+	snd.Name = danceData.Name .. "_RegretMusicLoop"
+	snd.SoundId = getasset(danceData.LoopAudioPath)
+	snd.Volume = danceData.Volume or 0.7
+	snd.Looped = true
+	snd.TimePosition = 0
+	snd.Parent = SoundService
+	danceData.LoopSoundObj = snd
+	snd:Play()
+	return snd
+end
+
+local function stopLoopMusic(danceData)
+	if danceData and danceData.LoopSoundObj then
+		pcall(function() danceData.LoopSoundObj:Stop(); danceData.LoopSoundObj:Destroy() end)
+		danceData.LoopSoundObj = nil
+	end
+end
+
 local function fadeInOrig(danceData)
 	if not getasset or not isfile(danceData.AudioPath) then return nil end
 	if danceData.SoundObj then pcall(function() danceData.SoundObj:Destroy() end) end
+	stopLoopMusic(danceData)
+	danceData.MusicStopped = nil
 	local sound = Instance.new("Sound")
 	sound.Name = danceData.Name .. "_RegretMusic"
 	sound.SoundId = getasset(danceData.AudioPath)
@@ -318,6 +349,10 @@ local function giveTools()
 					fadeOutOrig(curDanceData.SoundObj) 
 					curDanceData.SoundObj = nil
 				end
+				if curDanceData and curDanceData.LoopSoundObj then
+					pcall(function() TS:Create(curDanceData.LoopSoundObj, TweenInfo.new(0.4), {Volume = 0}):Play() end)
+					task.delay(0.45, function() stopLoopMusic(curDanceData) end)
+				end
 			end
 			currentDance = danceData.Name
 			isDancing = true
@@ -334,6 +369,7 @@ local function giveTools()
 					fadeOutOrig(danceData.SoundObj)
 					danceData.SoundObj = nil
 				end
+				stopLoopMusic(danceData)
 				currentDance = nil
 				if bgMusicObj and bgMusicObj.Parent then
 					bgMusicObj.TimePosition = 0
@@ -620,11 +656,16 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 			-- 音乐与动画时间轴解耦: 音乐自己循环, 绝不回拨 danceTime
 			-- (两段音效的表情只收录了"前奏"那一段, 播完即停, 由动画继续循环; 否则会卡在前奏无限重播)
 			if not danceData.MusicStopped then
-				local once = danceData.MusicOnce
 				local len = danceData.SoundObj.TimeLength
-				local endT = danceData.EndMusic or (len > 0 and len - (once and 0 or 0.2) or 9e9)
-				if danceData.SoundObj.TimePosition >= endT or (len > 0 and not danceData.SoundObj.IsPlaying) then
-					if once then
+				local hasLoop = danceData.LoopMusicAsset and danceData.LoopMusicAsset ~= ""
+				local endT = danceData.EndMusic or (len > 0 and len - (hasLoop and 0 or 0.05) or 9e9)
+				-- TimePosition > 0.1: 防止音效刚创建/正在加载(IsPlaying 还是 false)时误判成"已播完"，把前奏直接跳掉
+				if danceData.SoundObj.TimePosition >= endT or (len > 0 and not danceData.SoundObj.IsPlaying and danceData.SoundObj.TimePosition > 0.1) then
+					if hasLoop then
+						danceData.SoundObj:Stop()
+						startLoopMusic(danceData)
+						danceData.MusicStopped = true
+					elseif danceData.MusicOnce then
 						danceData.SoundObj:Stop()
 						danceData.MusicStopped = true
 					else

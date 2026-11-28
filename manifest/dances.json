@@ -497,7 +497,8 @@
     "soundAssetId": 101519875665850,
     "url": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/Rat%20Dance.mp3",
     "skip": 0,
-    "end": null
+    "end": null,
+    "loopUrl": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/Rat%20Dance_loop.mp3"
    }
   },
   {
@@ -810,7 +811,8 @@
     "soundAssetId": 113688891243561,
     "url": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/Chaze.mp3",
     "skip": 0,
-    "end": null
+    "end": null,
+    "loopUrl": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/Chaze_loop.mp3"
    }
   },
   {
@@ -4254,7 +4256,8 @@
     "soundAssetId": 94217588729037,
     "url": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/X-Naut%20Shuffle.mp3",
     "skip": 0,
-    "end": null
+    "end": null,
+    "loopUrl": "https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/Musics/X-Naut%20Shuffle_loop.mp3"
    }
   },
   {

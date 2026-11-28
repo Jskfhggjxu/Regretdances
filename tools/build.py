@@ -37,6 +37,8 @@ def entry_lua(e, raw_base):
         if sid and sid not in uniq_snd:
             uniq_snd.append(sid)
     music_once = len(uniq_snd) > 1
+    loop_url = m.get("loopUrl") or ""
+    loop_name = (os.path.splitext(e["file"])[0] + "_loop.mp3") if loop_url else ""
     lines = [
         "\t{",
         f"\t\tName = {lua_str(e['name'])},",
@@ -47,6 +49,8 @@ def entry_lua(e, raw_base):
         f"\t\tKeyframeAsset = {lua_str(raw_base + '/Dances/' + quote(e['file'], safe=''))},",
         f"\t\tMusicAsset = {lua_str(music_url)},",
         f"\t\tMusicOnce = {'true' if music_once else 'false'},",
+        f"\t\tLoopMusicFileName = {lua_str(loop_name)},",
+        f"\t\tLoopMusicAsset = {lua_str(loop_url)},",
         f"\t\tSkipMusic = {num(m.get('skip') or 0)},",
         f"\t\tEndMusic = {end_music},",
         f"\t\tLoopStart = {num(e.get('loopStart') or 0)},",

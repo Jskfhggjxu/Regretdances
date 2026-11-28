@@ -107,8 +107,9 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/Regretdanc
 - **音乐与动画时间轴解耦**：音乐到末尾只重启音乐，不动 `danceTime`。曾有的 bug 是「音乐播完 → `danceTime = 0`」，
   遇到「前奏音 + 循环音」两段音效的表情（Rat Dance / Chaze / X-Naut Shuffle）会让 2 秒的前奏无限重播、
   永远进不了循环段（仿真验证：旧 100% 停在前奏，新 3.5%）。
-- 上述 3 个表情只收录了前奏音，故标记 `MusicOnce = true`：前奏播完即停，不重复，动画继续循环。
-  若要完整音乐需再补这 3 个循环音轨 id（`82942060083668` / `120426824666530` / `129683719706622`）。
+- 上述 3 个表情的**循环音轨已补全**（`Musics/<名>_loop.mp3`，`manifest.music.loopUrl` → `LoopMusicAsset`）：
+  运行时前奏音播完自动接上循环音轨，由 `Sound.Looped` 自己循环（Rat Dance 87.2s / Chaze 11.8s / X-Naut 27.0s）。
+  缺少循环音轨时才退化为 `MusicOnce = true`（前奏只播一次）。
 - `music.skip` / `music.end` 可做节拍对齐（秒）；默认 `skip=0`、`end=null`（播完整曲），手工值会被下载器保留。
 
 ## 重新生成

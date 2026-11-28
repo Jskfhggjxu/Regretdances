@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINKS = os.path.join(ROOT, "audio", "links.txt")
 MAP = os.path.join(ROOT, "audio", "map.json")
 UNAVAIL = os.path.join(ROOT, "audio", "unavailable.txt")
+LOOPS = os.path.join(ROOT, "audio", "loop_links.txt")
 MAN = os.path.join(ROOT, "manifest", "dances.json")
 MUSICS = os.path.join(ROOT, "Musics")
 REPO = "Jskfhggjxu/Regretdances"
@@ -96,6 +97,51 @@ def main():
                 mus["unavailable"] = True
                 mus["note"] = unavail[sid]
             print(f"  跳过 {sid}（{unavail[sid]}）-> 该表情导出为无音频动作")
+
+    # ---- 两段音效表情的循环音轨(<表情名>_loop.mp3) ----
+    loop_links = {}
+    if os.path.exists(LOOPS):
+        for ln in open(LOOPS, encoding="utf-8"):
+            ln = ln.strip()
+            if not ln or ln.startswith("#"):
+                continue
+            p2 = ln.split(None, 1)
+            if len(p2) == 2:
+                loop_links[p2[0]] = p2[1].strip().rstrip("&").strip()
+    if loop_links:
+        print(f"循环音轨目标 {len(loop_links)} 个")
+        for e in man["dances"]:
+            uniq = []
+            for sq in (e.get("seq") or []):
+                sid = sq.get("soundId")
+                if sid and sid not in uniq:
+                    uniq.append(sid)
+            if len(uniq) < 2:
+                continue
+            lid = str(int(uniq[1]))
+            url = loop_links.get(lid)
+            if not url:
+                continue
+            lname = os.path.splitext(e["file"])[0] + "_loop.mp3"
+            lpath = os.path.join(MUSICS, lname)
+            if args.force or not (os.path.exists(lpath) and os.path.getsize(lpath) > 10240):
+                try:
+                    req = urllib.request.Request(url, headers=UA)
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        data = r.read()
+                except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as ex:
+                    print(f"  FAIL loop {lid}: {type(ex).__name__}: {ex}")
+                    continue
+                if not looks_like_audio(data):
+                    print(f"  FAIL loop {lid}: 不是音频/太小 ({len(data)}B)")
+                    continue
+                os.makedirs(MUSICS, exist_ok=True)
+                with open(lpath, "wb") as f:
+                    f.write(data)
+                print(f"  OK {lname} ({len(data)/1048576:.2f} MB)")
+            e.setdefault("music", {})["loopUrl"] = (
+                f"https://raw.githubusercontent.com/{REPO}/refs/heads/{BRANCH}/Musics/"
+                + urllib.parse.quote(lname, safe=""))
 
     have = [i for i in by_id if i in links]
     miss = [i for i in by_id if i not in links]
