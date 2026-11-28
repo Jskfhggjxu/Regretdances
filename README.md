@@ -57,6 +57,17 @@ dist/Regretdances.lua  构建产物 → 这就是要执行的脚本
 | `Right Leg` / `Left Leg` | `Torso.Right Hip` / `Left Hip` | |
 | `HumanoidRootPart` | 运行时忽略 | 单位矩阵占位 |
 
+## 用法
+
+```lua
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/Regretdances/refs/heads/main/dist/Regretdances.lua"))()
+```
+
+- **必须在支持 reanimate 的地方跑**（底板/baseplate 这类空场景）。电梯、剧情地图等真实游戏里 dummy 会被服务器回收，动作复制不出去。
+- 角色必须是 **R6**（只写 6 条 Motor6D 的 Transform）。
+- 首次装备某个 Tool 时才下载对应 txt，缓存目录 `Regretdances/{Dances,Musics,Default Settings}`。
+- 卸载：`_G.RegretdancesUnload()`。
+
 ## 运行时（dist/Regretdances.lua）
 
 - R6 骨架，动作只写 6 条 Motor6D 的 `Transform`；Gelatek Reanimate 生成 dummy 承担显示与服务器复制。
