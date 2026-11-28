@@ -2,8 +2,6 @@
 -- 动画数据: github.com/Jskfhggjxu/Regretdances (30fps, Noya keyframe 格式)
 -- 生成: tools/build.py, 请勿直接编辑 dist 产物
 
-local noya1 = game:GetService("Players")
-local noya2 = game:GetService("StarterGui")
 
 
 
@@ -3430,9 +3428,6 @@ local function ensureDanceLoaded(danceData)
 	return loadKeyframes(path, danceData)
 end
 
-_G.RegretdancesEnsureDance = ensureDanceLoaded
-_G.RegretdancesMotionLog = _G.RegretdancesMotionLog or {}
-_G.RegretdancesDances = Dances
 
 for _, danceData in ipairs(Dances) do
 	danceData.AudioPath = folder3 .. "/" .. danceData.MusicFileName
@@ -3521,7 +3516,6 @@ local isDancing = false
 local currentDance = nil
 local canDance = true
 local danceTime, idleTime, walkTime, runTime, jumpTime, fallTime = 0, 0, 0, 0, 0, 0
-local lastMotionAnim = nil
 local isRunning = false
 local blendWeight = 1
 local loopBlend = 1
@@ -3940,15 +3934,6 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 			else
 				walkTime = (walkTime + dt * stride * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
 				runTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
-			end
-		end
-		-- 调试: 移动动画切换时记一笔（零开销, _G.RegretdancesMotionLog 为空表就不写入）
-		if lastMotionAnim ~= currentAnimData.FileName then
-			lastMotionAnim = currentAnimData.FileName
-			local mlog = _G.RegretdancesMotionLog
-			if mlog then
-				table.insert(mlog, string.format("%.2f|%s|%.1f", os.clock(), (currentAnimData.FileName:gsub("%.txt$", "")), speed))
-				if #mlog > 300 then table.remove(mlog, 1) end
 			end
 		end
 		local Keyframes = currentAnimData.ParsedKeyframes

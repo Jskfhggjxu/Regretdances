@@ -73,8 +73,6 @@ local function ensureDanceLoaded(danceData)
 \treturn loadKeyframes(path, danceData)
 end
 
-_G.RegretdancesEnsureDance = ensureDanceLoaded
-_G.RegretdancesDances = Dances
 
 for _, danceData in ipairs(Dances) do
 \tdanceData.AudioPath = folder3 .. "/" .. danceData.MusicFileName
@@ -218,42 +216,8 @@ local Config = {
         "velocity driven locomotion",
     )
 
-    # ---- 6c. 移动动画切换日志（调试用） ----
-    s = rep(
-        s,
-        "local danceTime, idleTime, walkTime, runTime, jumpTime, fallTime = 0, 0, 0, 0, 0, 0",
-        "local danceTime, idleTime, walkTime, runTime, jumpTime, fallTime = 0, 0, 0, 0, 0, 0\nlocal lastMotionAnim = nil",
-        "motion log var",
-    )
-    s = rep(
-        s,
-        """\t\t\telse
-\t\t\t\twalkTime = (walkTime + dt * stride * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
-\t\t\t\trunTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
-\t\t\tend
-\t\tend""",
-        """\t\t\telse
-\t\t\t\twalkTime = (walkTime + dt * stride * DefaultAnims.Walk.Speed) % DefaultAnims.Walk.MaxTime
-\t\t\t\trunTime, idleTime, currentAnimData, currentTime = 0, 0, DefaultAnims.Walk, walkTime
-\t\t\tend
-\t\tend
-\t\t-- 调试: 移动动画切换时记一笔（零开销, _G.RegretdancesMotionLog 为空表就不写入）
-\t\tif lastMotionAnim ~= currentAnimData.FileName then
-\t\t\tlastMotionAnim = currentAnimData.FileName
-\t\t\tlocal mlog = _G.RegretdancesMotionLog
-\t\t\tif mlog then
-\t\t\t\ttable.insert(mlog, string.format("%.2f|%s|%.1f", os.clock(), (currentAnimData.FileName:gsub("%.txt$", "")), speed))
-\t\t\t\tif #mlog > 300 then table.remove(mlog, 1) end
-\t\t\tend
-\t\tend""",
-        "motion log emit",
-    )
-    s = rep(
-        s,
-        "_G.RegretdancesEnsureDance = ensureDanceLoaded",
-        "_G.RegretdancesEnsureDance = ensureDanceLoaded\n_G.RegretdancesMotionLog = _G.RegretdancesMotionLog or {}",
-        "motion log init",
-    )
+    # ---- 6d. 清理原脚本遗留的无用变量 ----
+    s = rep(s, 'local noya1 = game:GetService("Players")\nlocal noya2 = game:GetService("StarterGui")\n', '', "dead locals")
 
     # ---- 7. 头部注释 ----
     s = ("-- Regretdances | Regretevator 全表情客户端跳舞 + Noya 复现通道\n"
