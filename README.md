@@ -1,0 +1,96 @@
+# Regretdances
+
+把 [Regretevator](https://www.roblox.com/games/4972273297)（placeId `4972273297`）**emote 系统里的全部单人舞蹈**
+导出成客户端执行器可播放的关键帧动画，并通过 Noya 复现通道（reanimate）把动作复制给别人看。
+
+- 数据来源：游戏内 `ReplicatedStorage.Modules.Databases.Emotes` 的 `Registry`（182 条），
+  过滤掉双人/多人表情后剩 **173 条**，成功导出 **172 条**（`box` 的动画资源抓取失败）。
+- 采样：`KeyframeSequenceProvider:GetKeyframeSequenceAsync` 直读原始 KeyframeSequence → 按 **30 fps** 重采样，
+  零采样误差（不是"播放后逐帧读 Transform"，是直接读作者的关键帧）。
+- 输出格式与 [NoyaDances](https://github.com/Jskfhggjxu/NoyaDances) 的 `parseKeyframes` 完全兼容。
+
+## 目录
+
+```
+Dances/<名字>.txt      172 个表情关键帧（共 36.2MB / 36266 帧 / 20.1 分钟素材）
+Default Settings/      Idle Walk Run Jump Fall 5 个基础动作
+Musics/                ← 音乐占位，暂空（见"音乐"）
+lib/                   CustomToolBarForMobile.lua (Satchel 手机版工具条)
+manifest/dances.json   唯一数据源（名字/文件/帧数/时长/循环起点/speed/volume/音乐占位）
+raw/                   导出的原始清单与统计（emotes.json / meta.json）
+tools/                 gen_manifest.py / build.py / make_template.py / validate.py
+template/              客户端脚本模板（由 FeNoyaDances.lua 改造）
+dist/Regretdances.lua  构建产物 → 这就是要执行的脚本
+```
+
+## 关键帧文件格式
+
+```
+[1]
+    Time: 0.0000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(...)
+    Head.CFrame = CFrame.new(...)
+    Left Leg.CFrame = CFrame.new(...)
+    Left Arm.CFrame = CFrame.new(...)
+    Right Leg.CFrame = CFrame.new(...)
+    Right Arm.CFrame = CFrame.new(...)
+```
+
+解析器是正则驱动，**这 7 条不能破**：
+
+1. 帧头 `[n]`，n 从 1 递增。
+2. `Time: ` 后面只能是数字和小数点（`[%d%.]+`），不能负号/科学计数法。
+3. 每个部件行 `名字.CFrame = CFrame.new(a,...,l)` 必须**正好 12 个数字**，行内不能有右括号。
+4. 部件名只能是字母+空格 → 固定 7 个：`HumanoidRootPart Torso Head Left Arm Right Arm Left Leg Right Leg`。
+5. 数值一律 `%.6g`，`-0` 归零；时间 `%.4f`。
+6. 循环动画末尾会补一帧「首帧副本」放在 `Time = 时长`，保证 `% MaxTime` 回绕无缝。
+7. UTF-8 无 BOM，LF。
+
+名字 → 关节映射（运行时只写 `Motor6D.Transform`）：
+
+| 文本 | 关节 | 含义 |
+|---|---|---|
+| `Torso` | `HumanoidRootPart.RootJoint` | 全身位移 + 躯干旋转（起伏/倾身都在这里） |
+| `Head` | `Torso.Neck` | |
+| `Right Arm` / `Left Arm` | `Torso.Right Shoulder` / `Left Shoulder` | |
+| `Right Leg` / `Left Leg` | `Torso.Right Hip` / `Left Hip` | |
+| `HumanoidRootPart` | 运行时忽略 | 单位矩阵占位 |
+
+## 运行时（dist/Regretdances.lua）
+
+- R6 骨架，动作只写 6 条 Motor6D 的 `Transform`；Gelatek Reanimate 生成 dummy 承担显示与服务器复制。
+- **懒加载**：工具装备时才下载对应 txt（单个约 200KB），启动只预取 5 个基础动作。
+- 本地缓存目录 `Regretdances/{Dances,Musics,Default Settings}`。
+- `LoopStart`：`Continue`（前奏，只播一次）+ `Loop`（主体）拼接的表情，回绕时跳回 `LoopStart` 而不是 0。
+- 卸载：`_G.RegretdancesUnload()`；聊天 `-sync <名字>` 可同步给同房间的人。
+
+## 音乐
+
+`manifest/dances.json` 的 `music` 字段已记录每个表情在游戏内的原版音效资源 id（`soundAssetId`，共 160 条），
+但**暂不导出音频**：`music.url` 为空 → 构建时 `MusicAsset = ""` → 不下载、不播放、不参与循环计时。
+补齐时只需把 mp3 放进 `Musics/`、把 `music.url` 填上并调 `music.skip/end`，重跑 `build.py`，客户端逻辑不动。
+
+## 重新生成
+
+```bash
+python3 tools/gen_manifest.py   # raw/*.json -> manifest/dances.json（保留人工调参）
+python3 tools/build.py          # manifest -> dist/Regretdances.lua
+python3 tools/validate.py .     # 校验 Dances/*.txt（格式 + 帧数 + 时长）
+```
+
+导出端（Roblox 内）用 `KeyframeSequenceProvider` 采样并把 txt 写进
+`/storage/emulated/0/Delta/Workspace/Regretdances/Dances/`，再同步到本仓库。
+
+## 已知问题 / 待办
+
+- `box`（DevOnly）动画资源 `130223734185133` 抓取失败，暂缺。
+- 极短表情待人工复核：`float debug`(2 帧)、`Stomping`(0.2s)、`Parrot Party`/`Barrage`/`Sixty Seventh`(0.27s)。
+- 默认动作仍是 Noya 版本，待换成 Regretevator 原版（并做速度驱动的 Walk↔Run 混合）。
+- 音效未导出（占位）。
+
+## 致谢
+
+- [NoyaDances](https://github.com/Jskfhggjxu/NoyaDances)（ToraWa_Noya / Jskfhggjxu）：客户端跳舞 + 复现渲染框架
+- GelatekHub `Reanimate.lua`：reanimate 通道
+- Satchel v1.4.1（@WinnersTakesAll）：移动端工具条

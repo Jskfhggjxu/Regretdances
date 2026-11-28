@@ -1,0 +1,4512 @@
+{
+ "project": "Regretdances",
+ "source": {
+  "game": "Regretevator",
+  "placeId": 4972273297,
+  "gameId": 1709917610
+ },
+ "repo": "Jskfhggjxu/Regretdances",
+ "branch": "main",
+ "fps": 30,
+ "defaults": {
+  "speedBlend": [
+   16,
+   28
+  ],
+  "motionMode": "blend",
+  "volume": 0.7
+ },
+ "counts": {
+  "dances": 172,
+  "enabled": 171,
+  "frames": 36266,
+  "withMusicSource": 137
+ },
+ "dances": [
+  {
+   "id": "aero",
+   "name": "Aerostep",
+   "file": "Aerostep.txt",
+   "rarity": "Collab",
+   "desc": "Stay light on your feet.",
+   "seq": [
+    {
+     "soundId": 79636498763033,
+     "kind": "Loop",
+     "animId": "110611664325607"
+    }
+   ],
+   "frames": 29,
+   "maxTime": 0.9333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 79636498763033,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "megaphone",
+   "name": "Megaphone",
+   "file": "Megaphone.txt",
+   "rarity": "Collab",
+   "desc": "when you get clipped by a zerotwo skin",
+   "seq": [
+    {
+     "soundId": 142376088,
+     "kind": "Loop",
+     "animId": "113634907502343"
+    }
+   ],
+   "frames": 49,
+   "maxTime": 1.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 142376088,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "birthdaypotion",
+   "name": "Birthday Bash",
+   "file": "Birthday Bash.txt",
+   "rarity": "Common",
+   "desc": "and if you have no cake hot dog",
+   "seq": [
+    {
+     "soundId": 33810432,
+     "kind": "Loop",
+     "animId": "33796059"
+    }
+   ],
+   "frames": 208,
+   "maxTime": 6.9,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 33810432,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "brodyquest",
+   "name": "BRODYQUEST",
+   "file": "BRODYQUEST.txt",
+   "rarity": "Common",
+   "desc": "The best day of your life.",
+   "seq": [
+    {
+     "soundId": 95494654380540,
+     "kind": "Loop",
+     "animId": "85179714839151"
+    }
+   ],
+   "frames": 42,
+   "maxTime": 1.3667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 95494654380540,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dab",
+   "name": "Dab",
+   "file": "Dab.txt",
+   "rarity": "Common",
+   "desc": "Dab on 'em.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "132869148916775"
+    }
+   ],
+   "frames": 25,
+   "maxTime": 0.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dance",
+   "name": "Dance Potion",
+   "file": "Dance Potion.txt",
+   "rarity": "Common",
+   "desc": "TempDescription",
+   "seq": [
+    {
+     "soundId": 27808972,
+     "kind": "Loop",
+     "animId": "27789359"
+    }
+   ],
+   "frames": 91,
+   "maxTime": 3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 27808972,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dance2013",
+   "name": "dance2013",
+   "file": "dance2013.txt",
+   "rarity": "Common",
+   "desc": "/e",
+   "seq": [
+    {
+     "soundId": 126777602103697,
+     "kind": "Loop",
+     "animId": "105553446740647"
+    }
+   ],
+   "frames": 91,
+   "maxTime": 3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 126777602103697,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dontneedyou",
+   "name": "Don't Need You",
+   "file": "Dont Need You.txt",
+   "rarity": "Common",
+   "desc": "I would much rather prefer exchangeable currency!",
+   "seq": [
+    {
+     "soundId": 117657568082538,
+     "kind": "Loop",
+     "animId": "128713519737802"
+    }
+   ],
+   "frames": 61,
+   "maxTime": 2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 117657568082538,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "fleshcousin",
+   "name": "FleshCousin Talk",
+   "file": "FleshCousin Talk.txt",
+   "rarity": "Common",
+   "desc": "lettuuce 🥬 : )",
+   "seq": [
+    {
+     "soundId": 14650035566,
+     "kind": "Loop",
+     "animId": "14439478780"
+    }
+   ],
+   "frames": 161,
+   "maxTime": 5.3333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 14650035566,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "floattest",
+   "name": "float debug",
+   "file": "float debug.txt",
+   "rarity": "Common",
+   "desc": "lifts the player character off the ground by 5 studs",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "101262281105321"
+    }
+   ],
+   "frames": 2,
+   "maxTime": 0.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": false,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "funki",
+   "name": "Get Funki",
+   "file": "Get Funki.txt",
+   "rarity": "Common",
+   "desc": "get funky funky funky",
+   "seq": [
+    {
+     "soundId": 84459314761999,
+     "kind": "Loop",
+     "animId": "106881854210468"
+    }
+   ],
+   "frames": 65,
+   "maxTime": 2.1333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 84459314761999,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sturdy",
+   "name": "Get Sturdy",
+   "file": "Get Sturdy.txt",
+   "rarity": "Common",
+   "desc": "sturdyyyyyyyyyyyyyyyyyyy ahaha",
+   "seq": [
+    {
+     "soundId": 9043837491,
+     "kind": "Loop",
+     "animId": "93972877217848"
+    }
+   ],
+   "frames": 152,
+   "maxTime": 5.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 9043837491,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "hearmetonight",
+   "name": "Hear Me Tonight",
+   "file": "Hear Me Tonight.txt",
+   "rarity": "Common",
+   "desc": "And I know that it's true, I can tell by the look in your eyes...",
+   "seq": [
+    {
+     "soundId": 89410081855333,
+     "kind": "Loop",
+     "animId": "93064412651744"
+    }
+   ],
+   "frames": 142,
+   "maxTime": 4.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 89410081855333,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "legokiddisco",
+   "name": "legokid",
+   "file": "legokid.txt",
+   "rarity": "Common",
+   "desc": "legokid disco",
+   "seq": [
+    {
+     "soundId": 93601734791805,
+     "kind": "Loop",
+     "animId": "16451851177"
+    }
+   ],
+   "frames": 25,
+   "maxTime": 0.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 93601734791805,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "mash",
+   "name": "Monster Mash",
+   "file": "Monster Mash.txt",
+   "rarity": "Common",
+   "desc": "TempDescription",
+   "seq": [
+    {
+     "soundId": 35930009,
+     "kind": "Loop",
+     "animId": "35654637"
+    }
+   ],
+   "frames": 361,
+   "maxTime": 12,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 35930009,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "parrotparty",
+   "name": "Parrot Party",
+   "file": "Parrot Party.txt",
+   "rarity": "Common",
+   "desc": "give your parrot a cookie for free diamonds",
+   "seq": [
+    {
+     "soundId": 135742342272582,
+     "kind": "Loop",
+     "animId": "111776811629571"
+    }
+   ],
+   "frames": 9,
+   "maxTime": 0.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 135742342272582,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "infinite",
+   "name": "Proud To Be Infinite",
+   "file": "Proud To Be Infinite.txt",
+   "rarity": "Common",
+   "desc": "He survived the infinity? HE survived the infinity? I SURVIVED THE INFINITY!! (Music is placeholder)",
+   "seq": [
+    {
+     "soundId": 80856484973501,
+     "kind": "Loop",
+     "animId": "93397648045863"
+    }
+   ],
+   "frames": 191,
+   "maxTime": 6.3333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 80856484973501,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "rat",
+   "name": "Rat Dance",
+   "file": "Rat Dance.txt",
+   "rarity": "Common",
+   "desc": "i am the rat man i eat your cheese",
+   "seq": [
+    {
+     "soundId": 101519875665850,
+     "kind": "Continue",
+     "animId": "104067515832307"
+    },
+    {
+     "soundId": 82942060083668,
+     "kind": "Loop",
+     "animId": "136363826808160"
+    }
+   ],
+   "frames": 135,
+   "maxTime": 4.4667,
+   "loopStart": 2.1333,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 101519875665850,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "clap",
+   "name": "Slow Clap",
+   "file": "Slow Clap.txt",
+   "rarity": "Common",
+   "desc": "wowwwwwwww...",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "92696586279759"
+    }
+   ],
+   "frames": 20,
+   "maxTime": 0.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "spookymonth",
+   "name": "Spooky Dance",
+   "file": "Spooky Dance.txt",
+   "rarity": "Common",
+   "desc": "OOGA BOOGA",
+   "seq": [
+    {
+     "soundId": 85842714880982,
+     "kind": "Loop",
+     "animId": "120813534056825"
+    }
+   ],
+   "frames": 11,
+   "maxTime": 0.3333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 85842714880982,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "l",
+   "name": "Take The L",
+   "file": "Take The L.txt",
+   "rarity": "Common",
+   "desc": "LLLLLLLLLLLLLL",
+   "seq": [
+    {
+     "soundId": 103111155660132,
+     "kind": "Loop",
+     "animId": "103623976933652"
+    }
+   ],
+   "frames": 24,
+   "maxTime": 0.7667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 103111155660132,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "chickennugget",
+   "name": "The Chicken Nugget Dance",
+   "file": "The Chicken Nugget Dance.txt",
+   "rarity": "Common",
+   "desc": "this is garbage so i'm putting it at a discount",
+   "seq": [
+    {
+     "soundId": 87906445221982,
+     "kind": "Loop",
+     "animId": "92760948433340"
+    }
+   ],
+   "frames": 26,
+   "maxTime": 0.8333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 87906445221982,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "trinidad",
+   "name": "Trinidad",
+   "file": "Trinidad.txt",
+   "rarity": "Common",
+   "desc": "oh this is my favrit dance!! -poob",
+   "seq": [
+    {
+     "soundId": 16220649259,
+     "kind": "Loop",
+     "animId": "9832507740"
+    }
+   ],
+   "frames": 25,
+   "maxTime": 0.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 16220649259,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "trogtor",
+   "name": "Trogtor",
+   "file": "Trogtor.txt",
+   "rarity": "Common",
+   "desc": "LV. 99 Boss",
+   "seq": [
+    {
+     "soundId": 101564087773440,
+     "kind": "Loop",
+     "animId": "77734091691208"
+    }
+   ],
+   "frames": 137,
+   "maxTime": 4.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 101564087773440,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "ultimatum",
+   "name": "Ultimatum",
+   "file": "Ultimatum.txt",
+   "rarity": "Common",
+   "desc": "Have I truly become a monster?",
+   "seq": [
+    {
+     "soundId": 95691619663510,
+     "kind": "Loop",
+     "animId": "119976878865045"
+    }
+   ],
+   "frames": 248,
+   "maxTime": 8.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 95691619663510,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "vegetable",
+   "name": "Vegetable Juice",
+   "file": "Vegetable Juice.txt",
+   "rarity": "Common",
+   "desc": "Costs 200 coins.",
+   "seq": [
+    {
+     "soundId": 84468031218294,
+     "kind": "Loop",
+     "animId": "120341539518350"
+    }
+   ],
+   "frames": 191,
+   "maxTime": 6.3333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 84468031218294,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "barrage",
+   "name": "Barrage",
+   "file": "Barrage.txt",
+   "rarity": "DevOnly",
+   "desc": "PUNCH",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "90846071939525"
+    }
+   ],
+   "frames": 9,
+   "maxTime": 0.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "car",
+   "name": "be a car",
+   "file": "be a car.txt",
+   "rarity": "DevOnly",
+   "desc": "blue speedster go",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "122013501583809"
+    }
+   ],
+   "frames": 151,
+   "maxTime": 5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "capacitor",
+   "name": "Capacitor Punch",
+   "file": "Capacitor Punch.txt",
+   "rarity": "DevOnly",
+   "desc": "BIG PUNCH",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "104337372518118"
+    }
+   ],
+   "frames": 12,
+   "maxTime": 0.3667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "chase",
+   "name": "Chaze",
+   "file": "Chaze.txt",
+   "rarity": "DevOnly",
+   "desc": "Fusion",
+   "seq": [
+    {
+     "soundId": 113688891243561,
+     "kind": "Continue",
+     "animId": "125622689481657"
+    },
+    {
+     "soundId": 120426824666530,
+     "kind": "Loop",
+     "animId": "125622689481657"
+    }
+   ],
+   "frames": 1003,
+   "maxTime": 33.4,
+   "loopStart": 16.7,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 113688891243561,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "floss2",
+   "name": "Floss 2",
+   "file": "Floss 2.txt",
+   "rarity": "DevOnly",
+   "desc": "NOT for newgens.",
+   "seq": [
+    {
+     "soundId": 75533012901736,
+     "kind": "Loop",
+     "animId": "18577886509"
+    }
+   ],
+   "frames": 49,
+   "maxTime": 1.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 75533012901736,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "oppa2",
+   "name": "Oppa Finger Style",
+   "file": "Oppa Finger Style.txt",
+   "rarity": "DevOnly",
+   "desc": "dont let finger do this",
+   "seq": [
+    {
+     "soundId": 129180247484814,
+     "kind": "Loop",
+     "animId": "135923213224329"
+    }
+   ],
+   "frames": 218,
+   "maxTime": 7.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 129180247484814,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "stool",
+   "name": "SIT ON A STOOL",
+   "file": "SIT ON A STOOL.txt",
+   "rarity": "DevOnly",
+   "desc": "Dude Perfect",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "94614587697671"
+    },
+    {
+     "kind": "Loop",
+     "animId": "74488685504752"
+    }
+   ],
+   "frames": 23,
+   "maxTime": 0.7333,
+   "loopStart": 0.4667,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "stomp",
+   "name": "Stomping",
+   "file": "Stomping.txt",
+   "rarity": "DevOnly",
+   "desc": "STOMP",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "138498142363213"
+    }
+   ],
+   "frames": 7,
+   "maxTime": 0.2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "cheese",
+   "name": "The Cheese",
+   "file": "The Cheese.txt",
+   "rarity": "DevOnly",
+   "desc": "Cheese 100",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "10929827195"
+    },
+    {
+     "kind": "Loop",
+     "animId": "10207825757"
+    }
+   ],
+   "frames": 280,
+   "maxTime": 9.3,
+   "loopStart": 4.3333,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "shaker",
+   "name": "The Elevator Shaker",
+   "file": "The Elevator Shaker.txt",
+   "rarity": "DevOnly",
+   "desc": "Do The Elevator Shaker bro!",
+   "seq": [
+    {
+     "soundId": 1839638511,
+     "kind": "Loop",
+     "animId": "122806339613227"
+    }
+   ],
+   "frames": 17,
+   "maxTime": 0.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 1839638511,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "gamer1",
+   "name": "The Gamer",
+   "file": "The Gamer.txt",
+   "rarity": "DevOnly",
+   "desc": "So here's your problem, you're a gamer!",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "14477147018"
+    }
+   ],
+   "frames": 198,
+   "maxTime": 6.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "upsidedown",
+   "name": "The proper way to sit in a car",
+   "file": "The proper way to sit in a car.txt",
+   "rarity": "DevOnly",
+   "desc": "Upside down!",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "16832687683"
+    },
+    {
+     "kind": "Loop",
+     "animId": "16832686703"
+    }
+   ],
+   "frames": 263,
+   "maxTime": 8.7333,
+   "loopStart": 4.3667,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "reader",
+   "name": "The Reader",
+   "file": "The Reader.txt",
+   "rarity": "DevOnly",
+   "desc": "Get knowledge to get more college!",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "10974922281"
+    }
+   ],
+   "frames": 229,
+   "maxTime": 7.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "wiper",
+   "name": "The Wiper",
+   "file": "The Wiper.txt",
+   "rarity": "DevOnly",
+   "desc": "Perform the sisyphian task of keeping the table clean.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "11275812477"
+    }
+   ],
+   "frames": 289,
+   "maxTime": 9.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "topdonator",
+   "name": "TopDonator",
+   "file": "TopDonator.txt",
+   "rarity": "DevOnly",
+   "desc": "Circle",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "17288875919"
+    }
+   ],
+   "frames": 161,
+   "maxTime": 5.3333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "gamer2",
+   "name": "ZanyFrog",
+   "file": "ZanyFrog.txt",
+   "rarity": "DevOnly",
+   "desc": "The Gamer emote but no awesome switch",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "14477147018"
+    }
+   ],
+   "frames": 198,
+   "maxTime": 6.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "charlixcx",
+   "name": "360",
+   "file": "360.txt",
+   "rarity": "Epic",
+   "desc": "XBOX LIIIIIIIVE",
+   "seq": [
+    {
+     "soundId": 74543940336879,
+     "kind": "Loop",
+     "animId": "112361691104691"
+    }
+   ],
+   "frames": 240,
+   "maxTime": 7.9667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74543940336879,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "bloodpop",
+   "name": "Blood Pop",
+   "file": "Blood Pop.txt",
+   "rarity": "Epic",
+   "desc": "I need a rumor...",
+   "seq": [
+    {
+     "soundId": 110131627209114,
+     "kind": "Loop",
+     "animId": "126736430925416"
+    }
+   ],
+   "frames": 113,
+   "maxTime": 3.7333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 110131627209114,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "breakneck",
+   "name": "Breakneck",
+   "file": "Breakneck.txt",
+   "rarity": "Epic",
+   "desc": "Dance carefully!",
+   "seq": [
+    {
+     "soundId": 130438731006903,
+     "kind": "Loop",
+     "animId": "104084986345820"
+    }
+   ],
+   "frames": 248,
+   "maxTime": 8.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 130438731006903,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "caffeinated",
+   "name": "Caffeinated",
+   "file": "Caffeinated.txt",
+   "rarity": "Epic",
+   "desc": "I can't sleep.",
+   "seq": [
+    {
+     "soundId": 79179589148050,
+     "kind": "Loop",
+     "animId": "137754812687353"
+    }
+   ],
+   "frames": 286,
+   "maxTime": 9.5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 79179589148050,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "caramelldansen",
+   "name": "Caramelldansen",
+   "file": "Caramelldansen.txt",
+   "rarity": "Epic",
+   "desc": "(゜∀゜)",
+   "seq": [
+    {
+     "soundId": 117107818931897,
+     "kind": "Loop",
+     "animId": "89724032999496"
+    }
+   ],
+   "frames": 24,
+   "maxTime": 0.7667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 117107818931897,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lethal",
+   "name": "Company Jig",
+   "file": "Company Jig.txt",
+   "rarity": "Epic",
+   "desc": "Reach that quota!",
+   "seq": [
+    {
+     "soundId": 138220186264101,
+     "kind": "Loop",
+     "animId": "18254536107"
+    }
+   ],
+   "frames": 105,
+   "maxTime": 3.4667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 138220186264101,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "crackdown",
+   "name": "Crackdown",
+   "file": "Crackdown.txt",
+   "rarity": "Epic",
+   "desc": "Hey, where'd my FPS go?!",
+   "seq": [
+    {
+     "soundId": 78047651727332,
+     "kind": "Loop",
+     "animId": "123154595729784"
+    }
+   ],
+   "frames": 200,
+   "maxTime": 6.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 78047651727332,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "desirable",
+   "name": "Desirable",
+   "file": "Desirable.txt",
+   "rarity": "Epic",
+   "desc": "Don't kill my vibe.",
+   "seq": [
+    {
+     "soundId": 127599354880361,
+     "kind": "Loop",
+     "animId": "71990032797764"
+    }
+   ],
+   "frames": 385,
+   "maxTime": 12.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 127599354880361,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "groove",
+   "name": "Feel The Groove",
+   "file": "Feel The Groove.txt",
+   "rarity": "Epic",
+   "desc": "are you feelin it now mr crabs",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "93719218555814"
+    }
+   ],
+   "frames": 197,
+   "maxTime": 6.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "few",
+   "name": "Few Thangs",
+   "file": "Few Thangs.txt",
+   "rarity": "Epic",
+   "desc": "As long as I got my suit 'n tie...",
+   "seq": [
+    {
+     "soundId": 70985336469636,
+     "kind": "Loop",
+     "animId": "91885791198379"
+    }
+   ],
+   "frames": 381,
+   "maxTime": 12.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 70985336469636,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "freakout",
+   "name": "Freak Out",
+   "file": "Freak Out.txt",
+   "rarity": "Epic",
+   "desc": "When they GET Nan",
+   "seq": [
+    {
+     "soundId": 78923612874488,
+     "kind": "Loop",
+     "animId": "124610802028495"
+    }
+   ],
+   "frames": 13,
+   "maxTime": 0.4,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 78923612874488,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "funkyunc",
+   "name": "Funky Unc",
+   "file": "Funky Unc.txt",
+   "rarity": "Epic",
+   "desc": "THESE UNCS MUST BE STOPPED",
+   "seq": [
+    {
+     "soundId": 131529772784697,
+     "kind": "Loop",
+     "animId": "121558900134774"
+    }
+   ],
+   "frames": 227,
+   "maxTime": 7.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 131529772784697,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "girling",
+   "name": "Girling",
+   "file": "Girling.txt",
+   "rarity": "Epic",
+   "desc": "All the girls be girling, you know?",
+   "seq": [
+    {
+     "soundId": 121743117629876,
+     "kind": "Loop",
+     "animId": "124142028577851"
+    }
+   ],
+   "frames": 249,
+   "maxTime": 8.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 121743117629876,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "hottopic",
+   "name": "Hot Topic",
+   "file": "Hot Topic.txt",
+   "rarity": "Epic",
+   "desc": "East side, west side!",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "78051757506000"
+    }
+   ],
+   "frames": 860,
+   "maxTime": 28.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "h2g",
+   "name": "Hot2Go",
+   "file": "Hot2Go.txt",
+   "rarity": "Epic",
+   "desc": "It's like a hundred 99 degrees!",
+   "seq": [
+    {
+     "soundId": 115860861287711,
+     "kind": "Loop",
+     "animId": "78068149504268"
+    }
+   ],
+   "frames": 200,
+   "maxTime": 6.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 115860861287711,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "complicated",
+   "name": "It's Complicated",
+   "file": "Its Complicated.txt",
+   "rarity": "Epic",
+   "desc": "Seems quite simple to me.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "19001401282"
+    }
+   ],
+   "frames": 224,
+   "maxTime": 7.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "kwikflip",
+   "name": "Kwik Flip",
+   "file": "Kwik Flip.txt",
+   "rarity": "Epic",
+   "desc": "hot pizza rolls",
+   "seq": [
+    {
+     "soundId": 136721643609083,
+     "kind": "Loop",
+     "animId": "108415328803913"
+    }
+   ],
+   "frames": 47,
+   "maxTime": 1.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 136721643609083,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lagtrain",
+   "name": "Lagtrain",
+   "file": "Lagtrain.txt",
+   "rarity": "Epic",
+   "desc": "take the local train",
+   "seq": [
+    {
+     "soundId": 75885924747466,
+     "kind": "Loop",
+     "animId": "127404341021607"
+    }
+   ],
+   "frames": 387,
+   "maxTime": 12.8667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 75885924747466,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lightly",
+   "name": "Lightly",
+   "file": "Lightly.txt",
+   "rarity": "Epic",
+   "desc": "light moves. light style.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "96650860964933"
+    }
+   ],
+   "frames": 334,
+   "maxTime": 11.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "miss",
+   "name": "Miss The Rage",
+   "file": "Miss The Rage.txt",
+   "rarity": "Epic",
+   "desc": "⁉️I MISS THE RAGE⁉️",
+   "seq": [
+    {
+     "soundId": 103390015333963,
+     "kind": "Loop",
+     "animId": "86815468159981"
+    }
+   ],
+   "frames": 186,
+   "maxTime": 6.1667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 103390015333963,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "nerdy",
+   "name": "Nerdy",
+   "file": "Nerdy.txt",
+   "rarity": "Epic",
+   "desc": "Uhm.. Actually..",
+   "seq": [
+    {
+     "soundId": 116082459979915,
+     "kind": "Loop",
+     "animId": "19001397193"
+    }
+   ],
+   "frames": 201,
+   "maxTime": 6.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 116082459979915,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "nohands",
+   "name": "No Hands",
+   "file": "No Hands.txt",
+   "rarity": "Epic",
+   "desc": "Got me in a trance!",
+   "seq": [
+    {
+     "soundId": 113139500981574,
+     "kind": "Loop",
+     "animId": "132044826461068"
+    }
+   ],
+   "frames": 220,
+   "maxTime": 7.3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 113139500981574,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "onion",
+   "name": "Onion",
+   "file": "Onion.txt",
+   "rarity": "Epic",
+   "desc": "We're gonna eat the onion tonight!",
+   "seq": [
+    {
+     "soundId": 130760745901866,
+     "kind": "Loop",
+     "animId": "104907161921963"
+    }
+   ],
+   "frames": 22,
+   "maxTime": 0.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 130760745901866,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "party",
+   "name": "Party!",
+   "file": "Party.txt",
+   "rarity": "Epic",
+   "desc": "It's party time.",
+   "seq": [
+    {
+     "soundId": 129560588987180,
+     "kind": "Loop",
+     "animId": "140043614636000"
+    }
+   ],
+   "frames": 69,
+   "maxTime": 2.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 129560588987180,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "pumpupthejam",
+   "name": "Pump Up the Jam",
+   "file": "Pump Up the Jam.txt",
+   "rarity": "Epic",
+   "desc": "Look ahead, the crowd is jumpin'!",
+   "seq": [
+    {
+     "soundId": 84151910995430,
+     "kind": "Loop",
+     "animId": "108236085927861"
+    }
+   ],
+   "frames": 228,
+   "maxTime": 7.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 84151910995430,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "rain",
+   "name": "Rain Check",
+   "file": "Rain Check.txt",
+   "rarity": "Epic",
+   "desc": "Let it POUR.",
+   "seq": [
+    {
+     "soundId": 86499090248187,
+     "kind": "Loop",
+     "animId": "81351508021331"
+    }
+   ],
+   "frames": 235,
+   "maxTime": 7.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 86499090248187,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "rambunctious",
+   "name": "Rambunctious",
+   "file": "Rambunctious.txt",
+   "rarity": "Epic",
+   "desc": "hit every beat",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "93176342487272"
+    }
+   ],
+   "frames": 111,
+   "maxTime": 3.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "rushin",
+   "name": "Rushin' Around",
+   "file": "Rushin Around.txt",
+   "rarity": "Epic",
+   "desc": "Behold the severity....",
+   "seq": [
+    {
+     "soundId": 125580366363585,
+     "kind": "Loop",
+     "animId": "123641512369013"
+    }
+   ],
+   "frames": 227,
+   "maxTime": 7.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 125580366363585,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "simp",
+   "name": "S.I.M.P.",
+   "file": "SIMP.txt",
+   "rarity": "Epic",
+   "desc": "Ain't got no chickens, ain't got no rats!",
+   "seq": [
+    {
+     "soundId": 114723189102042,
+     "kind": "Loop",
+     "animId": "72300467166328"
+    }
+   ],
+   "frames": 634,
+   "maxTime": 21.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 114723189102042,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "slide",
+   "name": "Slide",
+   "file": "Slide.txt",
+   "rarity": "Epic",
+   "desc": "slide",
+   "seq": [
+    {
+     "soundId": 103798077496723,
+     "kind": "Loop",
+     "animId": "90447486360871"
+    }
+   ],
+   "frames": 164,
+   "maxTime": 5.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 103798077496723,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "slowdown",
+   "name": "Slow Down",
+   "file": "Slow Down.txt",
+   "rarity": "Epic",
+   "desc": "You can't catch me.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "77720417669835"
+    }
+   ],
+   "frames": 284,
+   "maxTime": 9.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "stockkitty",
+   "name": "Stock Kitty",
+   "file": "Stock Kitty.txt",
+   "rarity": "Epic",
+   "desc": "go kitteh go!",
+   "seq": [
+    {
+     "soundId": 97233110569560,
+     "kind": "Loop",
+     "animId": "89971789447818"
+    }
+   ],
+   "frames": 248,
+   "maxTime": 8.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 97233110569560,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "partyhips",
+   "name": "String Dance",
+   "file": "String Dance.txt",
+   "rarity": "Epic",
+   "desc": "regretevator npc party hips compilation 💦 🥵",
+   "seq": [
+    {
+     "soundId": 84592647980179,
+     "kind": "Loop",
+     "animId": "120612306656623"
+    }
+   ],
+   "frames": 50,
+   "maxTime": 1.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 84592647980179,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "subject3",
+   "name": "Subject 3",
+   "file": "Subject 3.txt",
+   "rarity": "Epic",
+   "desc": "A.I. can't recreate this",
+   "seq": [
+    {
+     "soundId": 83899528940747,
+     "kind": "Loop",
+     "animId": "95771204380641"
+    }
+   ],
+   "frames": 336,
+   "maxTime": 11.1667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 83899528940747,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "swagsurfin",
+   "name": "Swag Surfin'",
+   "file": "Swag Surfin.txt",
+   "rarity": "Epic",
+   "desc": "Watch me swag!",
+   "seq": [
+    {
+     "soundId": 79255971083041,
+     "kind": "Loop",
+     "animId": "127628423980106"
+    }
+   ],
+   "frames": 50,
+   "maxTime": 1.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 79255971083041,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "torture",
+   "name": "Taunt of Torment",
+   "file": "Taunt of Torment.txt",
+   "rarity": "Epic",
+   "desc": "Obligatory reference.",
+   "seq": [
+    {
+     "soundId": 97903697463258,
+     "kind": "Loop",
+     "animId": "101671098130155"
+    }
+   ],
+   "frames": 225,
+   "maxTime": 7.4667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 97903697463258,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "whoisyou",
+   "name": "Who Is You?",
+   "file": "Who Is You.txt",
+   "rarity": "Epic",
+   "desc": "im ya grandmotha",
+   "seq": [
+    {
+     "soundId": 86752521165521,
+     "kind": "Loop",
+     "animId": "75490863663064"
+    }
+   ],
+   "frames": 114,
+   "maxTime": 3.7667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 86752521165521,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "inada",
+   "name": "Are You Happy?",
+   "file": "Are You Happy.txt",
+   "rarity": "InternetSeries",
+   "desc": "two who project",
+   "seq": [
+    {
+     "soundId": 134112495908412,
+     "kind": "Loop",
+     "animId": "76630253836386"
+    }
+   ],
+   "frames": 23,
+   "maxTime": 0.7333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 134112495908412,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "hamachi",
+   "name": "Buri Hamachi",
+   "file": "Buri Hamachi.txt",
+   "rarity": "InternetSeries",
+   "desc": "i love fish they yummy",
+   "seq": [
+    {
+     "soundId": 107736077206715,
+     "kind": "Loop",
+     "animId": "136329929755889"
+    }
+   ],
+   "frames": 52,
+   "maxTime": 1.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 107736077206715,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "chiru",
+   "name": "Chirumiru",
+   "file": "Chirumiru.txt",
+   "rarity": "InternetSeries",
+   "desc": "You get smarter!",
+   "seq": [
+    {
+     "soundId": 114547736303138,
+     "kind": "Loop",
+     "animId": "131903837126246"
+    }
+   ],
+   "frames": 80,
+   "maxTime": 2.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 114547736303138,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "colin",
+   "name": "Colin's Animation",
+   "file": "Colins Animation.txt",
+   "rarity": "InternetSeries",
+   "desc": "Thanks for nothing.",
+   "seq": [
+    {
+     "soundId": 131862564338481,
+     "kind": "Loop",
+     "animId": "72612003261590"
+    }
+   ],
+   "frames": 242,
+   "maxTime": 8.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 131862564338481,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "itsudemo",
+   "name": "ITSUDEMO I LOVE YOU",
+   "file": "ITSUDEMO I LOVE YOU.txt",
+   "rarity": "InternetSeries",
+   "desc": "Kick reason to the curb!",
+   "seq": [
+    {
+     "soundId": 127410460406981,
+     "kind": "Loop",
+     "animId": "137069175458029"
+    }
+   ],
+   "frames": 24,
+   "maxTime": 0.7667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 127410460406981,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "itsudemoV2",
+   "name": "ITSUDEMO I LOVE YOU (alt.)",
+   "file": "ITSUDEMO I LOVE YOU alt.txt",
+   "rarity": "InternetSeries",
+   "desc": "Just follow me!",
+   "seq": [
+    {
+     "soundId": 127410460406981,
+     "kind": "Loop",
+     "animId": "89404753934891"
+    }
+   ],
+   "frames": 26,
+   "maxTime": 0.8333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 127410460406981,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "mocktail",
+   "name": "Mocktail",
+   "file": "Mocktail.txt",
+   "rarity": "InternetSeries",
+   "desc": "sata andagi americaya show!!",
+   "seq": [
+    {
+     "soundId": 84971444320582,
+     "kind": "Loop",
+     "animId": "104173551031560"
+    }
+   ],
+   "frames": 22,
+   "maxTime": 0.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 84971444320582,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "insanity",
+   "name": "Reflective Insanity",
+   "file": "Reflective Insanity.txt",
+   "rarity": "InternetSeries",
+   "desc": "U.N. Owen is... hammed burger???",
+   "seq": [
+    {
+     "soundId": 135813814880600,
+     "kind": "Loop",
+     "animId": "137780412162925"
+    }
+   ],
+   "frames": 743,
+   "maxTime": 24.7333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 135813814880600,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "stamp",
+   "name": "Stamp On The Ground",
+   "file": "Stamp On The Ground.txt",
+   "rarity": "InternetSeries",
+   "desc": "We're sending out an invitation...",
+   "seq": [
+    {
+     "soundId": 90078960607588,
+     "kind": "Loop",
+     "animId": "84307126791508"
+    }
+   ],
+   "frames": 383,
+   "maxTime": 12.7333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 90078960607588,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "bhop",
+   "name": "bhop",
+   "file": "bhop.txt",
+   "rarity": "Legendary",
+   "desc": "admin he doing it sideways",
+   "seq": [
+    {
+     "soundId": 117044997979824,
+     "kind": "Loop",
+     "animId": "129605942622196"
+    }
+   ],
+   "frames": 20,
+   "maxTime": 0.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 117044997979824,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "bigshoelmfao",
+   "name": "big shoe lol",
+   "file": "big shoe lol.txt",
+   "rarity": "Legendary",
+   "desc": "DIE! THY END IS NOW! CRUSH! PREPARE THYSELF! WEAK.",
+   "seq": [
+    {
+     "soundId": 129252287509370,
+     "kind": "Loop",
+     "animId": "119273068028986"
+    }
+   ],
+   "frames": 75,
+   "maxTime": 2.4667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 129252287509370,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "boppin",
+   "name": "boppin'",
+   "file": "boppin.txt",
+   "rarity": "Legendary",
+   "desc": "yummy nickel",
+   "seq": [
+    {
+     "soundId": 136068824929124,
+     "kind": "Loop",
+     "animId": "74173236351588"
+    }
+   ],
+   "frames": 529,
+   "maxTime": 17.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 136068824929124,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "mlpidk",
+   "name": "Cafeteria",
+   "file": "Cafeteria.txt",
+   "rarity": "Legendary",
+   "desc": "mystery meat wad is a kawaii little glob",
+   "seq": [
+    {
+     "soundId": 93790263483000,
+     "kind": "Loop",
+     "animId": "126039798025641"
+    }
+   ],
+   "frames": 514,
+   "maxTime": 17.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 93790263483000,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "crisscross",
+   "name": "Criss Cross Applesauce",
+   "file": "Criss Cross Applesauce.txt",
+   "rarity": "Legendary",
+   "desc": "This is just the cheese emote without the cheese",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "10929827195"
+    },
+    {
+     "kind": "Loop",
+     "animId": "10207825757"
+    }
+   ],
+   "frames": 280,
+   "maxTime": 9.3,
+   "loopStart": 4.3333,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "shuffle",
+   "name": "Electro Shuffle",
+   "file": "Electro Shuffle.txt",
+   "rarity": "Legendary",
+   "desc": "FORTNIGHT MOVE!!! DO IT AGAIN😮😮😮",
+   "seq": [
+    {
+     "soundId": 88193165824540,
+     "kind": "Loop",
+     "animId": "105084445467412"
+    }
+   ],
+   "frames": 252,
+   "maxTime": 8.3667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 88193165824540,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "floss",
+   "name": "Floss",
+   "file": "Floss.txt",
+   "rarity": "Legendary",
+   "desc": "NOT for newgens.",
+   "seq": [
+    {
+     "soundId": 75533012901736,
+     "kind": "Loop",
+     "animId": "18577886509"
+    }
+   ],
+   "frames": 49,
+   "maxTime": 1.6,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 75533012901736,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "oppa1",
+   "name": "Gangnam Style",
+   "file": "Gangnam Style.txt",
+   "rarity": "Legendary",
+   "desc": "Ayyyyyyy!",
+   "seq": [
+    {
+     "soundId": 129180247484814,
+     "kind": "Loop",
+     "animId": "125865835070201"
+    }
+   ],
+   "frames": 92,
+   "maxTime": 3.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 129180247484814,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "grounded",
+   "name": "Grounded",
+   "file": "Grounded.txt",
+   "rarity": "Legendary",
+   "desc": "You Are Grounded For 23765323587095239 Years. Go To Your Room Now.",
+   "seq": [
+    {
+     "soundId": 138970501184355,
+     "kind": "Loop",
+     "animId": "119822707191486"
+    }
+   ],
+   "frames": 175,
+   "maxTime": 5.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 138970501184355,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "hakari",
+   "name": "Hakari",
+   "file": "Hakari.txt",
+   "rarity": "Legendary",
+   "desc": "brazil phonk j",
+   "seq": [
+    {
+     "soundId": 90877744248586,
+     "kind": "Loop",
+     "animId": "77038918934435"
+    }
+   ],
+   "frames": 25,
+   "maxTime": 0.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 90877744248586,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "terriblefate",
+   "name": "I Miss The Quiet",
+   "file": "I Miss The Quiet.txt",
+   "rarity": "Legendary",
+   "desc": "Don't come back.",
+   "seq": [
+    {
+     "soundId": 88392427071164,
+     "kind": "Loop",
+     "animId": "135030194724755"
+    }
+   ],
+   "frames": 58,
+   "maxTime": 1.9,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 88392427071164,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "ilyudana",
+   "name": "Il Yu Da Na",
+   "file": "Il Yu Da Na.txt",
+   "rarity": "Legendary",
+   "desc": "Take a chill in the hot springs!",
+   "seq": [
+    {
+     "soundId": 97005991999908,
+     "kind": "Loop",
+     "animId": "72593374315300"
+    }
+   ],
+   "frames": 202,
+   "maxTime": 6.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 97005991999908,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "juggle",
+   "name": "JUGGLE",
+   "file": "JUGGLE.txt",
+   "rarity": "Legendary",
+   "desc": "Juggle like really awesomely",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "72330780488155"
+    },
+    {
+     "kind": "Loop",
+     "animId": "126977905250131"
+    }
+   ],
+   "frames": 17,
+   "maxTime": 0.5333,
+   "loopStart": 0.2667,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lincolnshire",
+   "name": "Lincolnshire",
+   "file": "Lincolnshire.txt",
+   "rarity": "Legendary",
+   "desc": "39715",
+   "seq": [
+    {
+     "soundId": 5467328751,
+     "kind": "Loop",
+     "animId": "83972964739701"
+    }
+   ],
+   "frames": 61,
+   "maxTime": 2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 5467328751,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "andiwouldlike",
+   "name": "Looping The P",
+   "file": "Looping The P.txt",
+   "rarity": "Legendary",
+   "desc": "hi vavr",
+   "seq": [
+    {
+     "soundId": 121993392708848,
+     "kind": "Loop",
+     "animId": "107910841981608"
+    }
+   ],
+   "frames": 368,
+   "maxTime": 12.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 121993392708848,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "scenario",
+   "name": "Love Scenario",
+   "file": "Love Scenario.txt",
+   "rarity": "Legendary",
+   "desc": "Don't break their hearts now!",
+   "seq": [
+    {
+     "soundId": 103876343902233,
+     "kind": "Loop",
+     "animId": "19001400298"
+    }
+   ],
+   "frames": 244,
+   "maxTime": 8.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 103876343902233,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "melbourne",
+   "name": "Melbourne Shuffle",
+   "file": "Melbourne Shuffle.txt",
+   "rarity": "Legendary",
+   "desc": "I don't know the truth, so now I'll bleed for you...",
+   "seq": [
+    {
+     "soundId": 83701834407317,
+     "kind": "Loop",
+     "animId": "110780061802409"
+    }
+   ],
+   "frames": 154,
+   "maxTime": 5.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 83701834407317,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "metroman",
+   "name": "Metroman",
+   "file": "Metroman.txt",
+   "rarity": "Legendary",
+   "desc": "around and around and around",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "116470346391837"
+    },
+    {
+     "soundId": 93953249207862,
+     "kind": "Loop",
+     "animId": "103537370586782"
+    }
+   ],
+   "frames": 295,
+   "maxTime": 9.8,
+   "loopStart": 4.9,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 93953249207862,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "monster",
+   "name": "Monster",
+   "file": "Monster.txt",
+   "rarity": "Legendary",
+   "desc": "im normal during the day but at night turn into a sigma",
+   "seq": [
+    {
+     "soundId": 106478279229079,
+     "kind": "Loop",
+     "animId": "139980642864617"
+    }
+   ],
+   "frames": 44,
+   "maxTime": 1.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 106478279229079,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "ORCHESTRATE",
+   "name": "ORCHESTRATË",
+   "file": "ORCHESTRAT.txt",
+   "rarity": "Legendary",
+   "desc": "Diamonds, girl, you see these diamonds?",
+   "seq": [
+    {
+     "soundId": 90157711683944,
+     "kind": "Loop",
+     "animId": "137811635135831"
+    }
+   ],
+   "frames": 197,
+   "maxTime": 6.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 90157711683944,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "bbqpiano",
+   "name": "Piano BBQ",
+   "file": "Piano BBQ.txt",
+   "rarity": "Legendary",
+   "desc": "Grilling Individual 2",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "120282086253719"
+    }
+   ],
+   "frames": 364,
+   "maxTime": 12.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "picklerick",
+   "name": "Pickle Transformation",
+   "file": "Pickle Transformation.txt",
+   "rarity": "Legendary",
+   "desc": "Funniest #### I've ever seen.",
+   "seq": [
+    {
+     "soundId": 125650457462535,
+     "kind": "Loop",
+     "animId": "108774674385395"
+    }
+   ],
+   "frames": 192,
+   "maxTime": 6.3667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 125650457462535,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "ponpon",
+   "name": "PONPONポン",
+   "file": "PONPON.txt",
+   "rarity": "Legendary",
+   "desc": "It makes me happy ！ヽ(o＾▽＾o)ノ",
+   "seq": [
+    {
+     "soundId": 81190249858870,
+     "kind": "Loop",
+     "animId": "74649288979850"
+    }
+   ],
+   "frames": 226,
+   "maxTime": 7.5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 81190249858870,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "prideflag",
+   "name": "Prideful",
+   "file": "Prideful.txt",
+   "rarity": "Legendary",
+   "desc": "You can't put a price on pride.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "72060159031215"
+    }
+   ],
+   "frames": 37,
+   "maxTime": 1.2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "reapersshowtime",
+   "name": "Reaper's Showtime",
+   "file": "Reapers Showtime.txt",
+   "rarity": "Legendary",
+   "desc": "i can sus",
+   "seq": [
+    {
+     "soundId": 118491709497633,
+     "kind": "Loop",
+     "animId": "95375284860790"
+    }
+   ],
+   "frames": 274,
+   "maxTime": 9.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 118491709497633,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "saiyanwalk",
+   "name": "Saiyan Walk",
+   "file": "Saiyan Walk.txt",
+   "rarity": "Legendary",
+   "desc": "THAT IS SO SUS GUYS, I CAN'T RESPECT THIS, NO!",
+   "seq": [
+    {
+     "soundId": 103181941224357,
+     "kind": "Loop",
+     "animId": "114348390563650"
+    }
+   ],
+   "frames": 30,
+   "maxTime": 0.9667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 103181941224357,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "shellsurf",
+   "name": "Shell Surf",
+   "file": "Shell Surf.txt",
+   "rarity": "Legendary",
+   "desc": "supper regretevator broth",
+   "seq": [
+    {
+     "soundId": 85571021943763,
+     "kind": "Loop",
+     "animId": "103168510811499"
+    }
+   ],
+   "frames": 99,
+   "maxTime": 3.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 85571021943763,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sixseven",
+   "name": "Sixty Seventh",
+   "file": "Sixty Seventh.txt",
+   "rarity": "Legendary",
+   "desc": "SIXTY SEVENTH 😂😂😂",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "88265754348254"
+    }
+   ],
+   "frames": 9,
+   "maxTime": 0.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sizzling",
+   "name": "Sizzlin'",
+   "file": "Sizzlin.txt",
+   "rarity": "Legendary",
+   "desc": "burg",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "138160063508271"
+    }
+   ],
+   "frames": 417,
+   "maxTime": 13.8667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "smile",
+   "name": "Smile",
+   "file": "Smile.txt",
+   "rarity": "Legendary",
+   "desc": "Dance carefully!",
+   "seq": [
+    {
+     "soundId": 130108779375833,
+     "kind": "Loop",
+     "animId": "111080191331235"
+    }
+   ],
+   "frames": 302,
+   "maxTime": 10.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 130108779375833,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "star",
+   "name": "Star Power",
+   "file": "Star Power.txt",
+   "rarity": "Legendary",
+   "desc": "get fruity",
+   "seq": [
+    {
+     "soundId": 139960445089714,
+     "kind": "Loop",
+     "animId": "108594251697675"
+    }
+   ],
+   "frames": 240,
+   "maxTime": 7.9667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 139960445089714,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "stuck",
+   "name": "Stuck",
+   "file": "Stuck.txt",
+   "rarity": "Legendary",
+   "desc": "iktr",
+   "seq": [
+    {
+     "soundId": 122395338217463,
+     "kind": "Loop",
+     "animId": "70492857711710"
+    }
+   ],
+   "frames": 344,
+   "maxTime": 11.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 122395338217463,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sturdiest",
+   "name": "Sturdiest",
+   "file": "Sturdiest.txt",
+   "rarity": "Legendary",
+   "desc": "Oh my gosh!! Sturdy as heck.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "138206740600910"
+    }
+   ],
+   "frames": 332,
+   "maxTime": 11.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "enticer",
+   "name": "The Enticer",
+   "file": "The Enticer.txt",
+   "rarity": "Legendary",
+   "desc": "STIM CITY THIS WAY",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "13620864189"
+    },
+    {
+     "kind": "Loop",
+     "animId": "13620855192"
+    }
+   ],
+   "frames": 305,
+   "maxTime": 10.1333,
+   "loopStart": 6.1333,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sweeper",
+   "name": "The Sweeper",
+   "file": "The Sweeper.txt",
+   "rarity": "Legendary",
+   "desc": "Perform the sisyphian task of keeping the floors clean.",
+   "seq": [
+    {
+     "kind": "Continue",
+     "animId": "13279756517"
+    },
+    {
+     "kind": "Loop",
+     "animId": "13279754811"
+    }
+   ],
+   "frames": 218,
+   "maxTime": 7.2333,
+   "loopStart": 2.2667,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "squidwardyell",
+   "name": "THERE'S TWO OF THEM!!??",
+   "file": "THERES TWO OF THEM.txt",
+   "rarity": "Legendary",
+   "desc": "WE'RE RELATED",
+   "seq": [
+    {
+     "soundId": 114628631127641,
+     "kind": "Loop",
+     "animId": "76570766782888"
+    }
+   ],
+   "frames": 1626,
+   "maxTime": 54.1667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 114628631127641,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "squidwardyell2",
+   "name": "THERE'S TWO OF THEM!!?? (2)",
+   "file": "THERES TWO OF THEM 2.txt",
+   "rarity": "Legendary",
+   "desc": "WE'RE RELATED",
+   "seq": [
+    {
+     "soundId": 114628631127641,
+     "kind": "Loop",
+     "animId": "140245614663372"
+    }
+   ],
+   "frames": 1626,
+   "maxTime": 54.1667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 114628631127641,
+    "url": "",
+    "skip": 0,
+    "end": null
+   },
+   "note": "与 squidwardyell 同名，重命名以区分 Tool"
+  },
+  {
+   "id": "timeless",
+   "name": "Timeless",
+   "file": "Timeless.txt",
+   "rarity": "Legendary",
+   "desc": "I've been legit!",
+   "seq": [
+    {
+     "soundId": 112513163352332,
+     "kind": "Loop",
+     "animId": "123167055243253"
+    }
+   ],
+   "frames": 30,
+   "maxTime": 0.9667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 112513163352332,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "ToTheRhythm",
+   "name": "To The Rhythm",
+   "file": "To The Rhythm.txt",
+   "rarity": "Legendary",
+   "desc": "micah",
+   "seq": [
+    {
+     "soundId": 133379212600124,
+     "kind": "Loop",
+     "animId": "137854198561176"
+    }
+   ],
+   "frames": 230,
+   "maxTime": 7.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 133379212600124,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "tennadance",
+   "name": "Today's Sponsors",
+   "file": "Todays Sponsors.txt",
+   "rarity": "Legendary",
+   "desc": "IT'S... T.V. TIIIME!",
+   "seq": [
+    {
+     "soundId": 123302664878752,
+     "kind": "Loop",
+     "animId": "80594408092039"
+    }
+   ],
+   "frames": 270,
+   "maxTime": 8.9667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 123302664878752,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "tranquility",
+   "name": "Tranquility",
+   "file": "Tranquility.txt",
+   "rarity": "Legendary",
+   "desc": "No one's around to help.",
+   "seq": [
+    {
+     "soundId": 74765594893283,
+     "kind": "Loop",
+     "animId": "90442571144071"
+    }
+   ],
+   "frames": 35,
+   "maxTime": 1.1333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74765594893283,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dontknowme",
+   "name": "You Don't Know Me",
+   "file": "You Dont Know Me.txt",
+   "rarity": "Legendary",
+   "desc": "can you edit the blue ring",
+   "seq": [
+    {
+     "soundId": 122383548884964,
+     "kind": "Loop",
+     "animId": "139456366858078"
+    }
+   ],
+   "frames": 220,
+   "maxTime": 7.3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 122383548884964,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "backon",
+   "name": "Back on '74",
+   "file": "Back on 74.txt",
+   "rarity": "Rare",
+   "desc": "lalala",
+   "seq": [
+    {
+     "soundId": 96372768786425,
+     "kind": "Loop",
+     "animId": "139913388508431"
+    }
+   ],
+   "frames": 196,
+   "maxTime": 6.5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 96372768786425,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "badgirls",
+   "name": "Bad Girls",
+   "file": "Bad Girls.txt",
+   "rarity": "Rare",
+   "desc": "Tecktonik Arm Dance",
+   "seq": [
+    {
+     "soundId": 86305192513844,
+     "kind": "Loop",
+     "animId": "112785426529284"
+    }
+   ],
+   "frames": 219,
+   "maxTime": 7.2667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 86305192513844,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "bill",
+   "name": "Bill",
+   "file": "Bill.txt",
+   "rarity": "Rare",
+   "desc": "I don't like your attitude.",
+   "seq": [
+    {
+     "soundId": 111342859423507,
+     "kind": "Loop",
+     "animId": "107054973635099"
+    }
+   ],
+   "frames": 363,
+   "maxTime": 12.0667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 111342859423507,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "catlinggun",
+   "name": "Catling Gun",
+   "file": "Catling Gun.txt",
+   "rarity": "Rare",
+   "desc": "meeeeeeeow",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "111279447627756"
+    }
+   ],
+   "frames": 178,
+   "maxTime": 5.9,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "chronoshift",
+   "name": "Chronoshift",
+   "file": "Chronoshift.txt",
+   "rarity": "Rare",
+   "desc": "Can't kill what you cant.. Zil..!",
+   "seq": [
+    {
+     "soundId": 75824755144287,
+     "kind": "Loop",
+     "animId": "96260880931299"
+    }
+   ],
+   "frames": 321,
+   "maxTime": 10.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 75824755144287,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "crabby",
+   "name": "Crabby",
+   "file": "Crabby.txt",
+   "rarity": "Rare",
+   "desc": "She sells emotes by the seashore!",
+   "seq": [
+    {
+     "soundId": 99205400596459,
+     "kind": "Loop",
+     "animId": "18989907052"
+    }
+   ],
+   "frames": 230,
+   "maxTime": 7.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 99205400596459,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "dynamic",
+   "name": "Dynamic Shuffle",
+   "file": "Dynamic Shuffle.txt",
+   "rarity": "Rare",
+   "desc": "Shuffle those R6 parts!",
+   "seq": [
+    {
+     "soundId": 19001454235,
+     "kind": "Loop",
+     "animId": "19001401981"
+    }
+   ],
+   "frames": 225,
+   "maxTime": 7.4667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 19001454235,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "swing",
+   "name": "Electro Swing",
+   "file": "Electro Swing.txt",
+   "rarity": "Rare",
+   "desc": "we up",
+   "seq": [
+    {
+     "soundId": 89784623521303,
+     "kind": "Loop",
+     "animId": "72478590339527"
+    }
+   ],
+   "frames": 236,
+   "maxTime": 7.8333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 89784623521303,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "freestyle",
+   "name": "Freestylin'",
+   "file": "Freestylin.txt",
+   "rarity": "Rare",
+   "desc": "You've got the smoothest moves in town.",
+   "seq": [
+    {
+     "soundId": 122948388966512,
+     "kind": "Loop",
+     "animId": "84057957998569"
+    }
+   ],
+   "frames": 187,
+   "maxTime": 6.2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 122948388966512,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "goodenough",
+   "name": "Good Enough",
+   "file": "Good Enough.txt",
+   "rarity": "Rare",
+   "desc": "You're not lookin' at me, boy!",
+   "seq": [
+    {
+     "soundId": 74021694276783,
+     "kind": "Loop",
+     "animId": "92946793672075"
+    }
+   ],
+   "frames": 214,
+   "maxTime": 7.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74021694276783,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "likeitshot",
+   "name": "Like It's Hot",
+   "file": "Like Its Hot.txt",
+   "rarity": "Rare",
+   "desc": "Aw man I dropped it :(",
+   "seq": [
+    {
+     "soundId": 109779024271919,
+     "kind": "Loop",
+     "animId": "130715180184097"
+    }
+   ],
+   "frames": 78,
+   "maxTime": 2.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 109779024271919,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lockitin",
+   "name": "Lock It In",
+   "file": "Lock It In.txt",
+   "rarity": "Rare",
+   "desc": "i'm never taking emote ideas again dawg😭",
+   "seq": [
+    {
+     "soundId": 121095749550604,
+     "kind": "Loop",
+     "animId": "76990834119273"
+    }
+   ],
+   "frames": 61,
+   "maxTime": 2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 121095749550604,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "loopingrooms",
+   "name": "Looping The Rooms",
+   "file": "Looping The Rooms.txt",
+   "rarity": "Rare",
+   "desc": "yes",
+   "seq": [
+    {
+     "soundId": 138568595654769,
+     "kind": "Loop",
+     "animId": "81110323195031"
+    }
+   ],
+   "frames": 710,
+   "maxTime": 23.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 138568595654769,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lovehate",
+   "name": "Love Hate",
+   "file": "Love Hate.txt",
+   "rarity": "Rare",
+   "desc": "don't take it personally",
+   "seq": [
+    {
+     "soundId": 72883134984661,
+     "kind": "Loop",
+     "animId": "130004372843182"
+    }
+   ],
+   "frames": 89,
+   "maxTime": 2.9333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 72883134984661,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "npc",
+   "name": "NPC",
+   "file": "NPC.txt",
+   "rarity": "Rare",
+   "desc": "THAT'S WHY THEY'RE THE GOAT!",
+   "seq": [
+    {
+     "soundId": 109387379591484,
+     "kind": "Loop",
+     "animId": "123242650546081"
+    }
+   ],
+   "frames": 31,
+   "maxTime": 1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 109387379591484,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "oblivion",
+   "name": "Oblivion",
+   "file": "Oblivion.txt",
+   "rarity": "Rare",
+   "desc": "see you on a dark night",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "109383520477245"
+    }
+   ],
+   "frames": 184,
+   "maxTime": 6.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "oldschool",
+   "name": "Oldschool",
+   "file": "Oldschool.txt",
+   "rarity": "Rare",
+   "desc": "free armor trimming",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "89190663245913"
+    }
+   ],
+   "frames": 115,
+   "maxTime": 3.8,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "orangejustice",
+   "name": "Orange Justice",
+   "file": "Orange Justice.txt",
+   "rarity": "Rare",
+   "desc": "it's also a good exercise",
+   "seq": [
+    {
+     "soundId": 100304585599072,
+     "kind": "Loop",
+     "animId": "131521368869903"
+    }
+   ],
+   "frames": 194,
+   "maxTime": 6.4333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 100304585599072,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "mariocanyon",
+   "name": "Plumber Canyon",
+   "file": "Plumber Canyon.txt",
+   "rarity": "Rare",
+   "desc": "Here's to 22 years of the unmentionable plumber!",
+   "seq": [
+    {
+     "soundId": 120354576944522,
+     "kind": "Loop",
+     "animId": "121820093921667"
+    }
+   ],
+   "frames": 361,
+   "maxTime": 12,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 120354576944522,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "pretend",
+   "name": "Pretend",
+   "file": "Pretend.txt",
+   "rarity": "Rare",
+   "desc": "get your coins straight, dude.",
+   "seq": [
+    {
+     "soundId": 74315771260238,
+     "kind": "Loop",
+     "animId": "112411852364985"
+    }
+   ],
+   "frames": 438,
+   "maxTime": 14.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74315771260238,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "solo",
+   "name": "Ridin' Solo",
+   "file": "Ridin Solo.txt",
+   "rarity": "Rare",
+   "desc": "Livin' life now that I'm free!",
+   "seq": [
+    {
+     "soundId": 74281970816352,
+     "kind": "Loop",
+     "animId": "19001398136"
+    }
+   ],
+   "frames": 308,
+   "maxTime": 10.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74281970816352,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "shake",
+   "name": "Shake",
+   "file": "Shake.txt",
+   "rarity": "Rare",
+   "desc": "Gon' find you!",
+   "seq": [
+    {
+     "soundId": 91484192397439,
+     "kind": "Loop",
+     "animId": "139863908095971"
+    }
+   ],
+   "frames": 24,
+   "maxTime": 0.7667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 91484192397439,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "slick",
+   "name": "Slick",
+   "file": "Slick.txt",
+   "rarity": "Rare",
+   "desc": "sliiiick",
+   "seq": [
+    {
+     "soundId": 129705916367237,
+     "kind": "Loop",
+     "animId": "99002174734082"
+    }
+   ],
+   "frames": 424,
+   "maxTime": 14.1,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 129705916367237,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "squat",
+   "name": "Squat Kick",
+   "file": "Squat Kick.txt",
+   "rarity": "Rare",
+   "desc": "squat. kick. repeat.",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "89737428972756"
+    }
+   ],
+   "frames": 419,
+   "maxTime": 13.9333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "static",
+   "name": "Static",
+   "file": "Static.txt",
+   "rarity": "Rare",
+   "desc": "are you still watching?",
+   "seq": [
+    {
+     "soundId": 91058375187161,
+     "kind": "Loop",
+     "animId": "106572402782290"
+    }
+   ],
+   "frames": 302,
+   "maxTime": 10.0333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 91058375187161,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "trueheart",
+   "name": "True Heart",
+   "file": "True Heart.txt",
+   "rarity": "Rare",
+   "desc": "<3",
+   "seq": [
+    {
+     "soundId": 83172779015362,
+     "kind": "Loop",
+     "animId": "104812721000951"
+    }
+   ],
+   "frames": 228,
+   "maxTime": 7.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 83172779015362,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "turnup",
+   "name": "Turn Up",
+   "file": "Turn Up.txt",
+   "rarity": "Rare",
+   "desc": "Oh my goodness. How bold.",
+   "seq": [
+    {
+     "soundId": 87254373135315,
+     "kind": "Loop",
+     "animId": "19001399418"
+    }
+   ],
+   "frames": 217,
+   "maxTime": 7.2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 87254373135315,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "sway",
+   "name": "Victory Sway",
+   "file": "Victory Sway.txt",
+   "rarity": "Rare",
+   "desc": "if you read this you gonna explode",
+   "seq": [
+    {
+     "soundId": 116453164879404,
+     "kind": "Loop",
+     "animId": "94330760731165"
+    }
+   ],
+   "frames": 52,
+   "maxTime": 1.7,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 116453164879404,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "vocalive",
+   "name": "Vocalive",
+   "file": "Vocalive.txt",
+   "rarity": "Rare",
+   "desc": "Hiding in your Wi-Fi!",
+   "seq": [
+    {
+     "soundId": 86211640179820,
+     "kind": "Loop",
+     "animId": "104547579915844"
+    }
+   ],
+   "frames": 226,
+   "maxTime": 7.5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 86211640179820,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "whatyougondo",
+   "name": "Whatchu Gonna Do?",
+   "file": "Whatchu Gonna Do.txt",
+   "rarity": "Rare",
+   "desc": "Baby you buggin'",
+   "seq": [
+    {
+     "soundId": 97548180076831,
+     "kind": "Loop",
+     "animId": "82399992882667"
+    }
+   ],
+   "frames": 458,
+   "maxTime": 15.2333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 97548180076831,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "whisk",
+   "name": "Whisk",
+   "file": "Whisk.txt",
+   "rarity": "Rare",
+   "desc": "go blue shirt boy go",
+   "seq": [
+    {
+     "soundId": 107984797247293,
+     "kind": "Loop",
+     "animId": "113729749297986"
+    }
+   ],
+   "frames": 201,
+   "maxTime": 6.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 107984797247293,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "xnaut",
+   "name": "X-Naut Shuffle",
+   "file": "X-Naut Shuffle.txt",
+   "rarity": "Rare",
+   "desc": "when you equip the quick change badge",
+   "seq": [
+    {
+     "soundId": 94217588729037,
+     "kind": "Continue",
+     "animId": "137361675429225"
+    },
+    {
+     "soundId": 129683719706622,
+     "kind": "Loop",
+     "animId": "89853703812840"
+    }
+   ],
+   "frames": 79,
+   "maxTime": 2.6,
+   "loopStart": 1.7333,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 94217588729037,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "jacksonville",
+   "name": "#JacksonvilleFlorida",
+   "file": "JacksonvilleFlorida.txt",
+   "rarity": "Uncommon",
+   "desc": "Changed floridian culture forever.",
+   "seq": [
+    {
+     "soundId": 73057939193441,
+     "kind": "Loop",
+     "animId": "16397330498"
+    }
+   ],
+   "frames": 310,
+   "maxTime": 10.3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 73057939193441,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "anarchy",
+   "name": "Anarchy Shuffle",
+   "file": "Anarchy Shuffle.txt",
+   "rarity": "Uncommon",
+   "desc": "Ay!",
+   "seq": [
+    {
+     "soundId": 112906835215761,
+     "kind": "Loop",
+     "animId": "90249845972508"
+    }
+   ],
+   "frames": 107,
+   "maxTime": 3.5333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 112906835215761,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "kotonai",
+   "name": "beat da kotonai",
+   "file": "beat da kotonai.txt",
+   "rarity": "Uncommon",
+   "desc": "oi",
+   "seq": [
+    {
+     "soundId": 109776312685989,
+     "kind": "Loop",
+     "animId": "112612791832036"
+    }
+   ],
+   "frames": 222,
+   "maxTime": 7.3667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 109776312685989,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "essential",
+   "name": "Essential",
+   "file": "Essential.txt",
+   "rarity": "Uncommon",
+   "desc": "Always do this once a week in a taco shop!",
+   "seq": [
+    {
+     "soundId": 130200651046937,
+     "kind": "Loop",
+     "animId": "16603203994"
+    }
+   ],
+   "frames": 61,
+   "maxTime": 2,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 130200651046937,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "firework",
+   "name": "Firework",
+   "file": "Firework.txt",
+   "rarity": "Uncommon",
+   "desc": "shine bright",
+   "seq": [
+    {
+     "soundId": 121906945717192,
+     "kind": "Loop",
+     "animId": "112586107948542"
+    }
+   ],
+   "frames": 230,
+   "maxTime": 7.6333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 121906945717192,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "penguin",
+   "name": "Flightless Funk",
+   "file": "Flightless Funk.txt",
+   "rarity": "Uncommon",
+   "desc": "Rainbow puffle not included.",
+   "seq": [
+    {
+     "soundId": 74434252807612,
+     "kind": "Loop",
+     "animId": "83141120217381"
+    }
+   ],
+   "frames": 209,
+   "maxTime": 6.9333,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 74434252807612,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "mufasa",
+   "name": "Go Mufasa",
+   "file": "Go Mufasa.txt",
+   "rarity": "Uncommon",
+   "desc": "the baby",
+   "seq": [
+    {
+     "soundId": 132908681692511,
+     "kind": "Loop",
+     "animId": "92785983220767"
+    }
+   ],
+   "frames": 228,
+   "maxTime": 7.5667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 132908681692511,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "hired",
+   "name": "Hired",
+   "file": "Hired.txt",
+   "rarity": "Uncommon",
+   "desc": "No resume required!",
+   "seq": [
+    {
+     "soundId": 120813555893672,
+     "kind": "Loop",
+     "animId": "99116020614551"
+    }
+   ],
+   "frames": 291,
+   "maxTime": 9.6667,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 120813555893672,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "lrlrlrgo",
+   "name": "LRLRLRGO!",
+   "file": "LRLRLRGO.txt",
+   "rarity": "Uncommon",
+   "desc": "TWO FOUR SIX EIGHT, WHO DO WE APPRECIATE?",
+   "seq": [
+    {
+     "kind": "Loop",
+     "animId": "88850070543785"
+    }
+   ],
+   "frames": 226,
+   "maxTime": 7.5,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": null,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  },
+  {
+   "id": "workitout",
+   "name": "Work It Out",
+   "file": "Work It Out.txt",
+   "rarity": "Uncommon",
+   "desc": "Time to warm up.",
+   "seq": [
+    {
+     "soundId": 131511740327887,
+     "kind": "Loop",
+     "animId": "107287126529306"
+    }
+   ],
+   "frames": 190,
+   "maxTime": 6.3,
+   "loopStart": 0,
+   "speed": 1.0,
+   "volume": 0.7,
+   "enabled": true,
+   "music": {
+    "soundAssetId": 131511740327887,
+    "url": "",
+    "skip": 0,
+    "end": null
+   }
+  }
+ ]
+}
