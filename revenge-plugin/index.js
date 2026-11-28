@@ -1,12 +1,13 @@
-/* Regretdances Audio Grabber — Revenge / Vendetta 格式插件（手写 IIFE，无构建步骤）
- *
- * 设计要点（吃过一次亏之后的防御式写法）：
- *  1. 模块作用域不裸取值：所有 vendetta.* 命名空间通过 NS() 惰性解析并记录到 DIAG。
- *  2. 整段求值包在 try/catch 里，即使炸了也要导出 settings，让用户能看到错误文本。
- *  3. 导出同时挂三处：返回对象本身、.default、module.exports —— 兼容不同加载器。
- */
-(function (d) {
+(function (g) { g.plugin = (function (d) {
 	"use strict";
+
+	/* Regretdances Audio Grabber — Revenge / Vendetta 格式插件（手写 IIFE，无构建步骤）
+	 *
+	 * 设计要点（吃过一次亏之后的防御式写法）：
+	 *  1. 模块作用域不裸取值：所有 vendetta.* 命名空间通过 NS() 惰性解析并记录到 DIAG。
+	 *  2. 整段求值包在 try/catch 里，即使炸了也要导出 settings，让用户能看到错误文本。
+	 *  3. 导出同时挂三处：返回对象本身、.default、module.exports —— 兼容不同加载器。
+	 */
 
 	var BUILD = "1.2";
 	var DIAG = [];
@@ -426,11 +427,19 @@
 	// ---------- 导出（三个通道都挂） ----------
 	try { resolveRuntime(); } catch (e) { LOAD_ERR = "init: " + String(e).slice(0, 150); }
 
-	var API = { onLoad: safeLoad, onUnload: safeUnload, onunload: safeUnload, settings: Settings };
+	// 双通道兼容：旧 vendetta 通道(onLoad/onUnload/settings) + 新 addon 通道(start/stop/SettingsComponent)
+	var API = {
+		onLoad: safeLoad, onUnload: safeUnload, onunload: safeUnload,
+		start: safeLoad, stop: safeUnload,
+		settings: Settings, SettingsComponent: Settings
+	};
 	d.onLoad = API.onLoad;
 	d.onUnload = API.onUnload;
 	d.onunload = API.onUnload;
+	d.start = API.start;
+	d.stop = API.stop;
 	d.settings = API.settings;
+	d.SettingsComponent = API.SettingsComponent;
 	d.default = API;
 	try { Object.defineProperty(d, "__esModule", { value: true }); } catch (e) { }
 	try { if (typeof module !== "undefined" && module) module.exports = d; } catch (e) { }
@@ -439,3 +448,4 @@
 	try { setTimeout(function () { proofOfLife("eval"); }, 3000); } catch (e) { }
 	return d;
 })({});
+	return g.plugin; })(typeof globalThis !== "undefined" ? globalThis : this);

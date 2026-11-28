@@ -53,6 +53,12 @@ https://discord.com/channels/1372874723364442184/1576175459916447905
 
 - 手写 Vendetta 格式 IIFE，无构建步骤：运行时通过全局 `vendetta` 拿
   `metro` / `patcher` / `plugin.storage` / `ui.components` / `ui.toasts` / `ui.assets`。
+- **文件第一个字符必须是代码，不能是注释**：旧通道用 `vendetta=>{return <整个文件>}` 包裹，
+  文件若以多行块注释开头，`return /*\n*/ (function…)` 会触发 ASI 变成 `return;` → 返回 undefined，
+  插件表现为「已安装、开关开着、但什么都不执行、设置图标灰」。这是本项目踩过的最久的坑。
+- **新 addon 通道**用 `(bunny,definePlugin)=>{<文件>;return plugin?.default ?? plugin}`，
+  要求文件作用域存在 `plugin` 绑定，且生命周期是 `start/stop/SettingsComponent`（大写 S），
+  所以出口写成 `(function(g){ g.plugin = (function(d){…})({}); return g.plugin })(globalThis)`，两套同时满足。
 - **不要把 `vendetta.*` 作为 IIFE 参数传入**：任一命名空间缺失会在模块求值阶段抛异常，
   导致插件进入 error 状态、扳手变灰（这是踩过的坑，现在是模块内部惰性解析）。
 - 导出同时挂三处（返回对象 / `.default` / `module.exports`），兼容不同加载器。
