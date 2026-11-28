@@ -306,7 +306,7 @@
 		}
 		if (!RUNTIME) note("vendetta", "MISSING");
 		else {
-			["metro", "metro.common", "patcher", "plugin", "storage", "ui.components", "ui.toasts", "ui.assets"].forEach(function (p) {
+			["metro", "metro.common", "patcher", "plugin", "storage", "ui.components", "ui.toasts", "ui.assets", "commands"].forEach(function (p) {
 				note(p, NS(p) ? "ok" : "MISSING");
 			});
 		}
@@ -334,9 +334,41 @@
 				note("dispatcher", "NOT HOOKED (no dispatcher/patcher)");
 			}
 			try { setTimeout(function () { scanChannel(); }, 900); } catch (e) { }
+			registerCommands();
+			// 自证：加载成功必弹一次（用于判断"没加载"还是"扳手检测不到"）
+			try { setTimeout(function () { toast("Regretdances 音频抓取已加载 ✓"); }, 1200); } catch (e) { }
 		} catch (e) {
 			LOAD_ERR = "onLoad: " + String(e).slice(0, 150);
 			note("onLoad.err", String(e).slice(0, 120));
+		}
+	}
+
+	function registerCommands() {
+		try {
+			var api = NS("commands");
+			if (!api || !api.registerCommand) { note("commands", "MISSING"); return; }
+			api.registerCommand({
+				name: "rdcopy",
+				description: "Regretdances: 复制已捕获的音频链接",
+				options: [],
+				execute: function () {
+					var txt = buildText();
+					if (!txt) { toast("还没有捕获到任何链接"); return; }
+					copyText(txt, "已复制 " + txt.split("\n").length + " 行");
+				}
+			});
+			api.registerCommand({
+				name: "rdstatus",
+				description: "Regretdances: 抓取进度",
+				options: [],
+				execute: function () {
+					var st = stats();
+					toast("已捕获 " + st.done + "/" + EXPECTED.length + " · 监听" + (unpatch.length ? "已挂" : "未挂"));
+				}
+			});
+			note("commands", "registered");
+		} catch (e) {
+			note("commands.err", String(e).slice(0, 100));
 		}
 	}
 
