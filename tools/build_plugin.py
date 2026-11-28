@@ -32,6 +32,7 @@ def main():
 
     digest = hashlib.sha256(js.encode("utf-8")).hexdigest()
     manifest = {
+        "version": "1.3.0",
         "name": "Regretdances Audio Grabber",
         "description": "汇总 Sound Downloader 机器人回复里的音频 CDN 链接，一键复制成 id + url 列表（Regretdances 项目配套）",
         "authors": [{"name": "Jskfhggjxu", "id": "0"}],

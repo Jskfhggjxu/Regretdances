@@ -1,4 +1,5 @@
 {
+ "version": "1.3.0",
  "name": "Regretdances Audio Grabber",
  "description": "汇总 Sound Downloader 机器人回复里的音频 CDN 链接，一键复制成 id + url 列表（Regretdances 项目配套）",
  "authors": [
@@ -11,5 +12,5 @@
  "vendetta": {
   "icon": "ic_download_24px"
  },
- "hash": "d495236e28f3c9c0d30487f00fe093726165f034978ee35ffc616cf0375b23df"
+ "hash": "7b495a109fe7b426e384441fa864c16a0bf3f839a7fc928e8271394df9968420"
 }

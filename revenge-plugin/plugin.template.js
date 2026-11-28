@@ -9,7 +9,7 @@
 	 *  3. 导出同时挂三处：返回对象本身、.default、module.exports —— 兼容不同加载器。
 	 */
 
-	var BUILD = "1.2";
+	var BUILD = "1.3";
 	var DIAG = [];
 	var LOAD_ERR = null;
 	var RUNTIME = null;
