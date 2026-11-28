@@ -322,6 +322,7 @@ local function giveTools()
 			currentDance = danceData.Name
 			isDancing = true
 			danceTime = 0
+			danceData.MusicStopped = nil
 			fadeInOrig(danceData)
 		end))
 		table.insert(ToolConnections, tool.Unequipped:Connect(function()
@@ -616,13 +617,20 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 	if isDancing and currentDance then
 		local danceData = findDanceData(currentDance)
 		if danceData and danceData.SoundObj and danceData.SoundObj.Parent and not danceData.NoFade then
-			local endT = danceData.EndMusic or (danceData.SoundObj.TimeLength > 0 and danceData.SoundObj.TimeLength - 0.2 or 9e9)
-			if danceData.SoundObj.TimePosition >= endT or (danceData.SoundObj.TimeLength > 0 and not danceData.SoundObj.IsPlaying) then
-				danceData.SoundObj.TimePosition = danceData.SkipMusic or 0
-				if not danceData.SoundObj.IsPlaying then danceData.SoundObj:Play() end
-				if danceTime > 0.5 then
-					danceTime = 0
-					if not danceData.NoLerp then loopBlend = 0 end
+			-- 音乐与动画时间轴解耦: 音乐自己循环, 绝不回拨 danceTime
+			-- (两段音效的表情只收录了"前奏"那一段, 播完即停, 由动画继续循环; 否则会卡在前奏无限重播)
+			if not danceData.MusicStopped then
+				local once = danceData.MusicOnce
+				local len = danceData.SoundObj.TimeLength
+				local endT = danceData.EndMusic or (len > 0 and len - (once and 0 or 0.2) or 9e9)
+				if danceData.SoundObj.TimePosition >= endT or (len > 0 and not danceData.SoundObj.IsPlaying) then
+					if once then
+						danceData.SoundObj:Stop()
+						danceData.MusicStopped = true
+					else
+						danceData.SoundObj.TimePosition = danceData.SkipMusic or 0
+						if not danceData.SoundObj.IsPlaying then danceData.SoundObj:Play() end
+					end
 				end
 			end
 		end

@@ -104,6 +104,11 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/Regretdanc
   `music.url = ""` + `music.unavailable = true`，记录在 `audio/unavailable.txt`，
   重跑下载器时会自动跳过、不再报缺。
 - 游戏里本身没有音效的 35 个表情（Dab / Slow Clap / Stomping 等）同样 `MusicAsset = ""`，只播动作。
+- **音乐与动画时间轴解耦**：音乐到末尾只重启音乐，不动 `danceTime`。曾有的 bug 是「音乐播完 → `danceTime = 0`」，
+  遇到「前奏音 + 循环音」两段音效的表情（Rat Dance / Chaze / X-Naut Shuffle）会让 2 秒的前奏无限重播、
+  永远进不了循环段（仿真验证：旧 100% 停在前奏，新 3.5%）。
+- 上述 3 个表情只收录了前奏音，故标记 `MusicOnce = true`：前奏播完即停，不重复，动画继续循环。
+  若要完整音乐需再补这 3 个循环音轨 id（`82942060083668` / `120426824666530` / `129683719706622`）。
 - `music.skip` / `music.end` 可做节拍对齐（秒）；默认 `skip=0`、`end=null`（播完整曲），手工值会被下载器保留。
 
 ## 重新生成

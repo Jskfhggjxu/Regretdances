@@ -30,6 +30,13 @@ def entry_lua(e, raw_base):
     if m.get("url"):
         music_url = m["url"]
     end_music = "nil" if m.get("end") in (None, "", 0) else num(m["end"])
+    # 一段表情有多条不同音效 = "前奏音 + 循环音"(游戏里分两段播)，我们只收录了前一段 -> 只播一次
+    uniq_snd = []
+    for sq in (e.get("seq") or []):
+        sid = sq.get("soundId")
+        if sid and sid not in uniq_snd:
+            uniq_snd.append(sid)
+    music_once = len(uniq_snd) > 1
     lines = [
         "\t{",
         f"\t\tName = {lua_str(e['name'])},",
@@ -39,6 +46,7 @@ def entry_lua(e, raw_base):
         f"\t\tMusicFileName = {lua_str(os.path.splitext(e['file'])[0] + '.mp3')},",
         f"\t\tKeyframeAsset = {lua_str(raw_base + '/Dances/' + quote(e['file'], safe=''))},",
         f"\t\tMusicAsset = {lua_str(music_url)},",
+        f"\t\tMusicOnce = {'true' if music_once else 'false'},",
         f"\t\tSkipMusic = {num(m.get('skip') or 0)},",
         f"\t\tEndMusic = {end_music},",
         f"\t\tLoopStart = {num(e.get('loopStart') or 0)},",
