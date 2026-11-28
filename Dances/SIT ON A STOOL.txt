@@ -1,0 +1,230 @@
+[1]
+    Time: 0.0000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0, 1)
+
+[2]
+    Time: 0.0333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -0.4, 0, 0.078459, -0.996917, 0, 0.996917, 0.078459, 0, 0, 0, 1)
+
+[3]
+    Time: 0.0667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -0.8, 0, 0.156434, -0.987688, 0, 0.987688, 0.156434, 0, 0, 0, 1)
+
+[4]
+    Time: 0.1000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -1.2, 0, 0.233446, -0.97237, 0, 0.97237, 0.233446, 0, 0, 0, 1)
+
+[5]
+    Time: 0.1333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -1.6, 0, 0.309017, -0.951057, 0, 0.951057, 0.309017, 0, 0, 0, 1)
+
+[6]
+    Time: 0.1667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -2, 0, 0.382683, -0.92388, 0, 0.92388, 0.382683, 0, 0, 0, 1)
+
+[7]
+    Time: 0.2000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-1.33514e-06, 0, 0, 0.996917, 0.0784591, 0, -0.0784591, 0.996917, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-1.33514e-06, 0, 0, 0.996917, 0.0784591, 0, -0.0784591, 0.996917, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-4.76837e-06, 0.199976, 0, 0.985252, -0.0716783, -0.155371, 0.0764459, 0.996762, 0.0249226, 0.153082, -0.0364325, 0.987542)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -1.6, 0, 0.649448, -0.760406, 0, 0.760406, 0.649448, 0, 0, 0, 1)
+
+[8]
+    Time: 0.2333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-2.67029e-06, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-2.67029e-06, 0, 0, 0.987688, 0.156434, 0, -0.156434, 0.987688, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-9.53674e-06, 0.399951, 0, 0.941458, -0.136407, -0.308302, 0.155332, 0.987147, 0.0375765, 0.299213, -0.0832658, 0.950546)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -1.2, 0, 0.85264, -0.522499, 0, 0.522499, 0.85264, 0, 0, 0, 1)
+
+[9]
+    Time: 0.2667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-4.00543e-06, 0, 0, 0.97237, 0.233445, 0, -0.233445, 0.97237, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-4.00543e-06, 0, 0, 0.97237, 0.233445, 0, -0.233445, 0.97237, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-1.43051e-05, 0.599927, 0, 0.869951, -0.192215, -0.454135, 0.234257, 0.971448, 0.0375765, 0.433946, -0.139074, 0.89014)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -0.8, 0, 0.97237, -0.233445, 0, 0.233445, 0.97237, 0, 0, 0, 1)
+
+[10]
+    Time: 0.3000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-5.34058e-06, 0, 0, 0.951056, 0.309017, 0, -0.309017, 0.951056, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-5.34058e-06, 0, 0, 0.951056, 0.309017, 0, -0.309017, 0.951056, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-1.90735e-05, 0.799902, 0, 0.772907, -0.237404, -0.588433, 0.310818, 0.950143, 0.0249226, 0.553179, -0.202158, 0.808161)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -0.4, 0, 0.996917, 0.0784591, 0, -0.0784591, 0.996917, 0, 0, 0, 1)
+
+[11]
+    Time: 0.3333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-6.67572e-06, 0, 0, 0.92388, 0.382684, 0, -0.382684, 0.92388, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-6.67572e-06, 0, 0, 0.92388, 0.382684, 0, -0.382684, 0.92388, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-2.38419e-05, 0.999878, 0, 0.653282, -0.270598, -0.707107, 0.382684, 0.92388, 2.98023e-08, 0.653281, -0.270598, 0.707107)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, -1.19209e-07, 0, 0.92388, 0.382683, 0, -0.382683, 0.92388, 0, 0, 0, 1)
+
+[12]
+    Time: 0.3667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(-6.67572e-06, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(-6.67572e-06, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0.499976, 0.999878, 0.5, 0.653282, -0.270598, -0.707107, 0.382684, 0.92388, 1.49012e-08, 0.653281, -0.270598, 0.707107)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1)
+
+[13]
+    Time: 0.4000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(1.36693e-05, 0.166667, 0, 0.500078, 0.86405, 0.0577814, -0.865842, 0.500078, 0.0155013, -0.0155013, -0.0577814, 0.998209)
+    Left Arm.CFrame = CFrame.new(1.36693e-05, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0.333299, 0.833252, 0.333333, 0.55873, -0.619951, -0.550892, 0.702356, 0.706945, -0.0832181, 0.441042, -0.340426, 0.830417)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 1, 1.19209e-07, 0, -1.19209e-07, 1, 0, 0, 0, 1)
+
+[14]
+    Time: 0.4333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(3.40144e-05, 0.333333, 0, 0.258633, 0.958815, 0.117402, -0.965851, 0.258633, 0.0155013, -0.0155013, -0.117402, 0.992963)
+    Left Arm.CFrame = CFrame.new(3.40144e-05, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(0.166622, 0.666626, 0.166667, 0.326382, -0.874294, -0.359283, 0.921912, 0.378356, -0.0832181, 0.208694, -0.304066, 0.929511)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1)
+
+[15]
+    Time: 0.4667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1)
+
+[16]
+    Time: 0.5000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, -0.382684, 0.92388, 0, -0.92388, -0.382684, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.382684, -0.92388, 0, 0.92388, 0.382684, 0, 0, 0, 1)
+
+[17]
+    Time: 0.5333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 5.96046e-08, -1, 0, 1, 5.96046e-08, 0, 0, 0, 1)
+
+[18]
+    Time: 0.5667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, 0.382683, 0.92388, 0, -0.92388, 0.382683, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, -0.382684, -0.92388, 0, 0.92388, -0.382684, 0, 0, 0, 1)
+
+[19]
+    Time: 0.6000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, -0.707107, -0.707107, 0, 0.707107, -0.707107, 0, 0, 0, 1)
+
+[20]
+    Time: 0.6333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, 0.382684, 0.92388, 0, -0.92388, 0.382684, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, -0.382684, -0.92388, 0, 0.92388, -0.382684, 0, 0, 0, 1)
+
+[21]
+    Time: 0.6667
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, 1.78814e-07, 1, 0, -1, 1.78814e-07, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 5.96046e-08, -1, 0, 1, 5.96046e-08, 0, 0, 0, 1)
+
+[22]
+    Time: 0.7000
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -1.19209e-07, 1, 0, -1, -1.19209e-07, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, -0.382684, 0.92388, 0, -0.92388, -0.382684, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -1.19209e-07, -1, 0, 1, -1.19209e-07, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.382683, -0.92388, 0, 0.92388, 0.382683, 0, 0, 0, 1)
+
+[23]
+    Time: 0.7333
+    HumanoidRootPart.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Torso.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Head.CFrame = CFrame.new(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    Left Leg.CFrame = CFrame.new(5.43594e-05, 0.5, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1)
+    Left Arm.CFrame = CFrame.new(5.43594e-05, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 0, 0, 1)
+    Right Leg.CFrame = CFrame.new(-5.43594e-05, 0.5, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1)
+    Right Arm.CFrame = CFrame.new(-5.43594e-05, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0, 0, 1)
+
