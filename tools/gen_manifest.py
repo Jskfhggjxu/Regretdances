@@ -16,6 +16,11 @@ KEEP_FIELDS = ("speed", "volume", "enabled", "name", "music_skip", "music_end", 
 DEFAULT_SPEED = 1.0
 DEFAULT_VOLUME = 0.7
 
+# 明确剔除的条目（不进 manifest）
+EXCLUDED = {
+    "box": "动画资源 130223734185133 抓取失败（资源不可读），按要求剔除",
+}
+
 
 def main():
     emotes = json.load(open(os.path.join(RAW, "emotes.json"), encoding="utf-8"))
@@ -27,6 +32,8 @@ def main():
 
     out, skipped = [], []
     for e in emotes:
+        if e["id"] in EXCLUDED:
+            continue
         m = meta.get(e["id"])
         if not m:
             skipped.append((e["id"], "no meta (export failed)"))
@@ -74,6 +81,7 @@ def main():
             "frames": sum(x["frames"] for x in out),
             "withMusicSource": sum(1 for x in out if x["music"]["soundAssetId"]),
         },
+        "excluded": [{"id": k, "reason": v} for k, v in EXCLUDED.items()],
         "dances": out,
     }
     os.makedirs(os.path.dirname(MAN), exist_ok=True)

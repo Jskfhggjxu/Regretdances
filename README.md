@@ -99,7 +99,7 @@ python3 tools/validate.py .     # 校验 Dances/*.txt（格式 + 帧数 + 时长
 
 ## 已知问题 / 待办
 
-- `box`（DevOnly）动画资源 `130223734185133` 抓取失败，暂缺。
+- `box`（DevOnly）已按要求剔除（动画资源不可读），见 manifest 的 `excluded`。
 - 极短表情待人工复核：`float debug`(2 帧)、`Stomping`(0.2s)、`Parrot Party`/`Barrage`/`Sixty Seventh`(0.27s)。
 - 音效未导出（占位）。
 

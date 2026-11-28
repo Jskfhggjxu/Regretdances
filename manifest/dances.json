@@ -22,6 +22,12 @@
   "frames": 36266,
   "withMusicSource": 137
  },
+ "excluded": [
+  {
+   "id": "box",
+   "reason": "动画资源 130223734185133 抓取失败（资源不可读），按要求剔除"
+  }
+ ],
  "dances": [
   {
    "id": "aero",
