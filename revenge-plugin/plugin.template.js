@@ -1,57 +1,91 @@
-/* Regretdances Audio Grabber — Revenge / Vendetta 格式插件（无构建步骤，直接手写 IIFE）
+/* Regretdances Audio Grabber — Revenge / Vendetta 格式插件（手写 IIFE，无构建步骤）
  *
- * 作用：监听 Sound Downloader 机器人回复，从 embed 里取 "Audio ID"，从附件里取 CDN 链接，
- *       把 133 个目标 id 的链接汇总成一份 "id url" 文本，一键复制。
- *
- * 依赖注入方式与官方打包产物一致：vendetta.* 全局命名空间，返回 exports 对象。
+ * 设计要点（吃过一次亏之后的防御式写法）：
+ *  1. 模块作用域不裸取值：所有 vendetta.* 命名空间通过 NS() 惰性解析并记录到 DIAG。
+ *  2. 整段求值包在 try/catch 里，即使炸了也要导出 settings，让用户能看到错误文本。
+ *  3. 导出同时挂三处：返回对象本身、.default、module.exports —— 兼容不同加载器。
  */
-(function (d, metro, common, patcher, components, toasts, assets, plugin, storageApi, commands) {
+(function (d) {
 	"use strict";
 
-	var React = common.React;
-	var RN = common.ReactNative;
-	var Forms = (components && components.Forms) || {};
-	var View = RN.View, Text = RN.Text, ScrollView = RN.ScrollView, TouchableOpacity = RN.TouchableOpacity;
+	var DIAG = [];
+	var LOAD_ERR = null;
+	var RUNTIME = null;
 
-	// ===== 目标音频 id（构建时注入，来自 audio/ids.txt） =====
+	function note(k, v) { DIAG.push(k + "=" + v); }
+
+	function NS(path) {
+		try {
+			var o = RUNTIME;
+			var parts = path.split(".");
+			for (var i = 0; i < parts.length; i++) {
+				if (!o) return null;
+				o = o[parts[i]];
+			}
+			return o || null;
+		} catch (e) {
+			return null;
+		}
+	}
+
+	// ---------- 目标 id ----------
 	var EXPECTED = /*__EXPECTED__*/[];
 	var EXPECTED_SET = {};
-	for (var i = 0; i < EXPECTED.length; i++) EXPECTED_SET[EXPECTED[i]] = true;
+	for (var _i = 0; _i < EXPECTED.length; _i++) EXPECTED_SET[EXPECTED[_i]] = true;
 
-	// ===== 持久化存储 =====
-	var S = plugin.storage;
-	if (!S.captured || typeof S.captured !== "object") S.captured = {};
-	if (!S.failed || typeof S.failed !== "object") S.failed = {};
-	if (!S.at || typeof S.at !== "object") S.at = {};
+	// ---------- 存储 ----------
+	var S = null;
+	var STORAGE_OK = false;
+	function initStorage() {
+		if (S) return S;
+		var pg = NS("plugin");
+		if (pg && pg.storage) { S = pg.storage; STORAGE_OK = true; }
+		else { S = {}; STORAGE_OK = false; }
+		if (!S.captured || typeof S.captured !== "object") S.captured = {};
+		if (!S.failed || typeof S.failed !== "object") S.failed = {};
+		if (!S.at || typeof S.at !== "object") S.at = {};
+		return S;
+	}
 
-	var Clipboard = common.Clipboard || metro.findByProps("setString", "getString") ||
-		metro.findByProps("setString", "getString", "clear");
-
-	function assetId(name) {
-		try { return assets.getAssetIDByName(name); } catch (e) { return null; }
+	function ui() {
+		var common = NS("metro.common");
+		var RN = (common && common.ReactNative) || NS("reactnative") || null;
+		return { common: common, React: (common && common.React) || null, RN: RN };
 	}
 
 	function toast(msg) {
-		var icon = assetId("ic_download_24px") || assetId("ic_edit_24px");
 		try {
-			if (icon) toasts.showToast(msg, icon);
-			else toasts.showToast(msg);
-		} catch (e) { /* 忽略 UI 异常 */ }
+			var t = NS("ui.toasts");
+			var a = NS("ui.assets");
+			if (!t || !t.showToast) return;
+			var icon = null;
+			try { icon = a && a.getAssetIDByName ? a.getAssetIDByName("ic_download_24px") : null; } catch (e) { }
+			if (icon) t.showToast(msg, icon); else t.showToast(msg);
+		} catch (e) { }
 	}
 
 	function copyText(text, okMsg) {
-		if (!Clipboard || typeof Clipboard.setString !== "function") { toast("剪贴板模块不可用"); return false; }
 		try {
-			Clipboard.setString(text);
+			var common = NS("metro.common");
+			var C = (common && common.Clipboard) || null;
+			if (!C) {
+				var metro = NS("metro");
+				if (metro && metro.findByProps) {
+					C = metro.findByProps("setString", "getString") || metro.findByProps("setString");
+				}
+			}
+			if (!C || typeof C.setString !== "function") { note("clipboard", "unavailable"); toast("剪贴板模块不可用"); return false; }
+			C.setString(text);
 			toast(okMsg);
 			return true;
 		} catch (e) {
-			toast("复制失败: " + e);
+			note("clipboard.err", String(e).slice(0, 120));
+			toast("复制失败");
 			return false;
 		}
 	}
 
-	// ===== 解析 =====
+	// ---------- 解析 ----------
 	function norm(s) {
 		return String(s == null ? "" : s)
 			.replace(/\\u[0-9a-fA-F]{4}/g, " ")
@@ -60,100 +94,102 @@
 	}
 
 	function parseAudioId(msg) {
-		if (!msg) return null;
-		var parts = [];
-		var embeds = msg.embeds || [];
-		for (var i = 0; i < embeds.length; i++) {
-			var e = embeds[i] || {};
-			parts.push(e.title, e.description);
-			var fs = e.fields || [];
-			for (var j = 0; j < fs.length; j++) {
-				var f = fs[j] || {};
-				// "Audio ID" 是字段名、id 在字段值里，所以三种拼法都要试
-				parts.push(f.name, f.value, String(f.name == null ? "" : f.name) + " " + String(f.value == null ? "" : f.value));
+		try {
+			if (!msg) return null;
+			var parts = [];
+			var embeds = msg.embeds || [];
+			for (var i = 0; i < embeds.length; i++) {
+				var e = embeds[i] || {};
+				parts.push(e.title, e.description);
+				var fs = e.fields || [];
+				for (var j = 0; j < fs.length; j++) {
+					var f = fs[j] || {};
+					parts.push(f.name, f.value, String(f.name == null ? "" : f.name) + " " + String(f.value == null ? "" : f.value));
+				}
 			}
-		}
-		// 常见格式： "**Audio ID:** 15639606549"
-		for (var k = 0; k < parts.length; k++) {
-			var t = norm(parts[k]);
-			if (!t) continue;
-			var m = t.match(/audio\s*id\s*(\d{6,25})/i);
-			if (m) return m[1];
-		}
+			for (var k = 0; k < parts.length; k++) {
+				var t = norm(parts[k]);
+				if (!t) continue;
+				var m = t.match(/audio\s*id\s*(\d{6,25})/i);
+				if (m) return m[1];
+			}
+		} catch (e) { }
 		return null;
 	}
 
 	function pickUrl(msg) {
-		var list = (msg && msg.attachments) || [];
-		for (var i = 0; i < list.length; i++) {
-			var a = list[i] || {};
-			var name = String(a.filename || a.name || "").toLowerCase();
-			if (!name || /\.(mp3|ogg|wav|m4a|flac|aac|opus|mp4|webm)$/.test(name)) {
-				return a.url || a.proxy_url || null;
+		try {
+			var list = (msg && msg.attachments) || [];
+			for (var i = 0; i < list.length; i++) {
+				var a = list[i] || {};
+				var name = String(a.filename || a.name || "").toLowerCase();
+				if (!name || /\.(mp3|ogg|wav|m4a|flac|aac|opus|mp4|webm)$/.test(name)) {
+					return a.url || a.proxy_url || null;
+				}
 			}
-		}
-		return list.length ? (list[0].url || list[0].proxy_url || null) : null;
+			return list.length ? (list[0].url || list[0].proxy_url || null) : null;
+		} catch (e) { return null; }
 	}
 
-	// ===== 采集 =====
 	function capture(msg) {
-		if (!msg) return false;
-		var id = parseAudioId(msg);
-		if (!id || !EXPECTED_SET[id]) return false;
-		var url = pickUrl(msg);
-		if (!url) {
-			if (!S.failed[id]) S.failed[id] = true;
-			return false;
-		}
-		var changed = S.captured[id] !== url;
-		S.captured[id] = url;
-		S.at[id] = Date.now();
-		if (S.failed[id]) delete S.failed[id];
-		return changed;
+		try {
+			var st = initStorage();
+			var id = parseAudioId(msg);
+			if (!id || !EXPECTED_SET[id]) return false;
+			var url = pickUrl(msg);
+			if (!url) { if (!st.failed[id]) st.failed[id] = true; return false; }
+			var changed = st.captured[id] !== url;
+			st.captured[id] = url;
+			st.at[id] = Date.now();
+			if (st.failed[id]) delete st.failed[id];
+			return changed;
+		} catch (e) { return false; }
 	}
 
 	function scanChannel() {
 		try {
-			var MessageStore = metro.findByStoreName("MessageStore");
-			var SelectedChannelStore = metro.findByStoreName("SelectedChannelStore");
-			var cid = SelectedChannelStore && SelectedChannelStore.getChannelId();
-			if (!MessageStore || !cid) return 0;
+			var metro = NS("metro");
+			if (!metro) return 0;
+			var MessageStore = metro.findByStoreName ? metro.findByStoreName("MessageStore") : null;
+			var Sel = metro.findByStoreName ? metro.findByStoreName("SelectedChannelStore") : null;
+			var cid = Sel && Sel.getChannelId ? Sel.getChannelId() : null;
+			if (!MessageStore || !cid) { note("scan", "no store/channel"); return 0; }
 			var msgs = MessageStore.getMessages(cid);
 			var arr = msgs && (msgs.toArray ? msgs.toArray() : (Array.isArray(msgs) ? msgs : Object.keys(msgs).map(function (k) { return msgs[k]; })));
 			var n = 0;
 			(arr || []).forEach(function (m) { if (capture(m)) n++; });
 			return n;
 		} catch (e) {
+			note("scan.err", String(e).slice(0, 120));
 			return 0;
 		}
 	}
 
 	function stats() {
-		var done = 0, missing = [], failed = [];
+		var st = initStorage();
+		var done = 0, missing = [], failed = [], oldest = null;
 		for (var i = 0; i < EXPECTED.length; i++) {
 			var id = EXPECTED[i];
-			if (S.captured[id]) done++;
-			else {
+			if (st.captured[id]) {
+				done++;
+				if (oldest === null || (st.at[id] || 0) < oldest) oldest = st.at[id] || 0;
+			} else {
 				missing.push(id);
-				if (S.failed[id]) failed.push(id);
+				if (st.failed[id]) failed.push(id);
 			}
 		}
-		var oldest = null;
-		Object.keys(S.at).forEach(function (id) {
-			if (S.captured[id] && (oldest === null || S.at[id] < oldest)) oldest = S.at[id];
-		});
 		return { done: done, missing: missing, failed: failed, oldest: oldest };
 	}
 
 	function buildText() {
+		var st = initStorage();
 		var out = [];
 		for (var i = 0; i < EXPECTED.length; i++) {
 			var id = EXPECTED[i];
-			if (S.captured[id]) out.push(id + " " + S.captured[id]);
+			if (st.captured[id]) out.push(id + " " + st.captured[id]);
 		}
-		// 兜底：非预期但已捕获的也带上（理论上不会出现）
-		Object.keys(S.captured).forEach(function (id) {
-			if (!EXPECTED_SET[id]) out.push(id + " " + S.captured[id]);
+		Object.keys(st.captured).forEach(function (id) {
+			if (!EXPECTED_SET[id]) out.push(id + " " + st.captured[id]);
 		});
 		return out.join("\n");
 	}
@@ -166,8 +202,8 @@
 		return Math.floor(mins / 60) + " 小时 " + (mins % 60) + " 分前";
 	}
 
-	// ===== 设置界面 =====
-	var st = {
+	// ---------- 界面 ----------
+	var STY = {
 		wrap: { paddingHorizontal: 16, paddingVertical: 12 },
 		h1: { color: "#FFFFFF", fontSize: 18, fontWeight: "700", marginBottom: 4 },
 		sub: { color: "#B9BBBE", fontSize: 13, marginBottom: 8, lineHeight: 18 },
@@ -176,108 +212,151 @@
 		btnAlt: { backgroundColor: "#4E5058", paddingVertical: 12, borderRadius: 8, marginTop: 8, alignItems: "center" },
 		btnDanger: { backgroundColor: "#A12828", paddingVertical: 10, borderRadius: 8, marginTop: 8, alignItems: "center" },
 		btnTxt: { color: "#FFFFFF", fontWeight: "700", fontSize: 15 },
-		mono: { color: "#00A8FC", fontSize: 12, marginTop: 6 },
+		mono: { color: "#8E9297", fontSize: 11, marginTop: 3, fontFamily: "monospace" },
+		warn: { color: "#F0B232", fontSize: 12, marginTop: 6, lineHeight: 16 },
 		divider: { height: 1, backgroundColor: "#3F4147", marginVertical: 12 }
 	};
 
-	function Btn(props) {
-		return React.createElement(
-			TouchableOpacity,
-			{ style: props.danger ? st.btnDanger : (props.alt ? st.btnAlt : st.btn), onPress: props.onPress },
-			React.createElement(Text, { style: st.btnTxt }, props.label)
-		);
-	}
-
 	function Settings() {
-		if (storageApi && typeof storageApi.useProxy === "function") {
-			try { storageApi.useProxy(plugin.storage); } catch (e) { }
+		var u = ui();
+		var React = u.React, RN = u.RN;
+		if (!React || !RN || !RN.View) {
+			// 连 UI 都拿不到时，至少不要抛异常
+			return null;
 		}
-		var s = stats();
-		var rows = Object.keys(S.captured).length;
-		return React.createElement(
-			ScrollView,
-			{ style: { flex: 1 } },
-			React.createElement(
-				View,
-				{ style: st.wrap },
-				React.createElement(Text, { style: st.h1 }, "Regretdances 音频抓取"),
-				React.createElement(Text, { style: st.sub },
-					"监听 Sound Downloader 的回复，汇总 CDN 链接。复制后整段贴给脚本作者即可。"),
-				React.createElement(Text, { style: st.big }, s.done + " / " + EXPECTED.length),
-				React.createElement(Text, { style: st.sub },
-					"已捕获 " + s.done + " 条" +
-					(s.failed.length ? "，" + s.failed.length + " 条机器人返回失败" : "") +
-					"，最早一条 " + ageText(s.oldest)),
-				React.createElement(View, { style: st.divider }),
-				React.createElement(Btn, {
-					label: "复制全部（" + rows + " 行）",
-					onPress: function () {
-						var txt = buildText();
-						if (!txt) { toast("还没有捕获到任何链接"); return; }
-						copyText(txt, "已复制 " + txt.split("\n").length + " 行");
-					}
-				}),
-				React.createElement(Btn, {
-					alt: true,
-					label: "扫描当前频道历史",
-					onPress: function () {
-						var n = scanChannel();
-						toast(n > 0 ? ("本频道新捕获 " + n + " 条") : "本频道没有新内容");
-					}
-				}),
-				s.missing.length
-					? React.createElement(Btn, {
-						alt: true,
-						label: "复制缺失的 id（" + s.missing.length + "）",
-						onPress: function () { copyText(s.missing.join(" "), "已复制缺失 id"); }
-					})
-					: null,
-				React.createElement(View, { style: st.divider }),
-				React.createElement(Btn, {
-					danger: true,
-					label: "清空已捕获",
-					onPress: function () {
-						S.captured = {};
-						S.at = {};
-						S.failed = {};
-						toast("已清空");
-					}
-				}),
-				React.createElement(Text, { style: st.mono },
-					"提示：Discord 的 CDN 链接带过期签名（约 24 小时），抓完尽快发出去。")
-			)
-		);
+		try {
+			var sa = NS("storage");
+			if (sa && typeof sa.useProxy === "function") sa.useProxy(initStorage());
+		} catch (e) { }
+
+		var st = stats();
+		var rows = Object.keys(initStorage().captured).length;
+		var E = React.createElement;
+
+		function Btn(p) {
+			return E(RN.TouchableOpacity, { style: p.danger ? STY.btnDanger : (p.alt ? STY.btnAlt : STY.btn), onPress: p.onPress },
+				E(RN.Text, { style: STY.btnTxt }, p.label));
+		}
+
+		var children = [
+			E(RN.Text, { key: "t", style: STY.h1 }, "Regretdances 音频抓取"),
+			E(RN.Text, { key: "d", style: STY.sub }, "监听 Sound Downloader 的回复，汇总 CDN 链接。复制后整段贴给脚本作者。"),
+			E(RN.Text, { key: "n", style: STY.big }, st.done + " / " + EXPECTED.length),
+			E(RN.Text, { key: "s", style: STY.sub },
+				"已捕获 " + st.done + " 条" +
+				(st.failed.length ? "，机器人返回失败 " + st.failed.length + " 条" : "") +
+				"，最早一条 " + ageText(st.oldest)),
+			E(RN.View, { key: "v1", style: STY.divider }),
+			E(Btn, {
+				key: "b1", label: "复制全部（" + rows + " 行）", onPress: function () {
+					var txt = buildText();
+					if (!txt) { toast("还没有捕获到任何链接"); return; }
+					copyText(txt, "已复制 " + txt.split("\n").length + " 行");
+				}
+			}),
+			E(Btn, {
+				key: "b2", alt: true, label: "扫描当前频道历史", onPress: function () {
+					var n = scanChannel();
+					toast(n > 0 ? ("本频道新捕获 " + n + " 条") : "本频道没有新内容");
+				}
+			}),
+			st.missing.length ? E(Btn, {
+				key: "b3", alt: true, label: "复制缺失的 id（" + st.missing.length + "）", onPress: function () {
+					copyText(st.missing.join(" "), "已复制缺失 id");
+				}
+			}) : null,
+			E(RN.View, { key: "v2", style: STY.divider }),
+			E(Btn, {
+				key: "b4", danger: true, label: "清空已捕获", onPress: function () {
+					var s2 = initStorage();
+					s2.captured = {}; s2.at = {}; s2.failed = {};
+					toast("已清空");
+				}
+			}),
+			E(RN.Text, { key: "h", style: STY.warn }, "CDN 链接带过期签名（约 24 小时），抓完尽快发出去。"),
+			E(RN.View, { key: "v3", style: STY.divider }),
+			E(RN.Text, { key: "dt", style: STY.sub }, "诊断")
+		];
+
+		if (LOAD_ERR) {
+			children.push(E(RN.Text, { key: "le", style: STY.warn }, "模块级错误：" + LOAD_ERR));
+		}
+		if (!STORAGE_OK) {
+			children.push(E(RN.Text, { key: "nsp", style: STY.warn }, "storage 不可用：捕获的链接不会持久化（重启丢失）"));
+		}
+		for (var i = 0; i < DIAG.length; i++) {
+			children.push(E(RN.Text, { key: "dg" + i, style: STY.mono }, DIAG[i]));
+		}
+		children.push(E(RN.Text, { key: "dgv", style: STY.mono }, "build=1.1 capture=" + CAPTURED_COUNT + " unpatched=" + unpatchCount()));
+
+		return E(RN.ScrollView, { style: { flex: 1 } }, E(RN.View, { style: STY.wrap }, children));
 	}
 
-	// ===== 生命周期 =====
-	var unpatches = [];
+	// ---------- 生命周期 ----------
+	var unpatch = [];
+	function unpatchCount() { return unpatch.length; }
+	var CAPTURED_COUNT = 0;
 
-	function onLoad() {
-		var dispatcher = common.FluxDispatcher || metro.findByProps("dispatch", "subscribe", "unsubscribe");
-		if (dispatcher) {
-			unpatches.push(patcher.before("dispatch", dispatcher, function (args) {
-				try {
-					var e = args && args[0];
-					if (!e) return;
-					if (e.type !== "MESSAGE_CREATE" && e.type !== "MESSAGE_UPDATE") return;
-					capture(e.message);
-				} catch (err) { /* 静默 */ }
-			}));
+	function resolveRuntime() {
+		try {
+			RUNTIME = (typeof vendetta !== "undefined" && vendetta) ? vendetta : null;
+		} catch (e) {
+			RUNTIME = null;
+			LOAD_ERR = "vendetta 全局不存在: " + String(e).slice(0, 100);
 		}
-		// 顺手把当前频道已有消息扫一遍（插件加载前就发过的也能收到）
-		setTimeout(function () { try { scanChannel(); } catch (e) { } }, 800);
+		if (!RUNTIME) note("vendetta", "MISSING");
+		else {
+			["metro", "metro.common", "patcher", "plugin", "storage", "ui.components", "ui.toasts", "ui.assets"].forEach(function (p) {
+				note(p, NS(p) ? "ok" : "MISSING");
+			});
+		}
+		try { initStorage(); note("storage.persist", STORAGE_OK ? "yes" : "fallback-memory"); } catch (e) { }
 	}
 
-	function onUnload() {
-		while (unpatches.length) {
-			try { unpatches.pop()(); } catch (e) { }
+	function safeLoad() {
+		try {
+			if (!RUNTIME) resolveRuntime();
+			var metro = NS("metro");
+			var patcher = NS("patcher");
+			var common = NS("metro.common");
+			var dispatcher = (common && common.FluxDispatcher) || (metro && metro.findByProps ? metro.findByProps("dispatch", "subscribe", "unsubscribe") : null);
+			if (dispatcher && patcher && patcher.before) {
+				unpatch.push(patcher.before("dispatch", dispatcher, function (args) {
+					try {
+						var e = args && args[0];
+						if (!e) return;
+						if (e.type !== "MESSAGE_CREATE" && e.type !== "MESSAGE_UPDATE") return;
+						if (capture(e.message)) CAPTURED_COUNT++;
+					} catch (err) { }
+				}));
+				note("dispatcher", "hooked");
+			} else {
+				note("dispatcher", "NOT HOOKED (no dispatcher/patcher)");
+			}
+			try { setTimeout(function () { scanChannel(); }, 900); } catch (e) { }
+		} catch (e) {
+			LOAD_ERR = "onLoad: " + String(e).slice(0, 150);
+			note("onLoad.err", String(e).slice(0, 120));
 		}
 	}
 
-	var pluginApi = { onLoad: onLoad, onUnload: onUnload, onunload: onUnload, settings: Settings };
+	function safeUnload() {
+		while (unpatch.length) {
+			try { unpatch.pop()(); } catch (e) { }
+		}
+	}
 
-	d.default = pluginApi;
+	// ---------- 导出（三个通道都挂） ----------
+	try { resolveRuntime(); } catch (e) { LOAD_ERR = "init: " + String(e).slice(0, 150); }
+
+	var API = { onLoad: safeLoad, onUnload: safeUnload, onunload: safeUnload, settings: Settings };
+	d.onLoad = API.onLoad;
+	d.onUnload = API.onUnload;
+	d.onunload = API.onUnload;
+	d.settings = API.settings;
+	d.default = API;
 	try { Object.defineProperty(d, "__esModule", { value: true }); } catch (e) { }
+	try { if (typeof module !== "undefined" && module) module.exports = d; } catch (e) { }
+	try { if (typeof exports !== "undefined" && exports && exports !== d) { exports.default = API; exports.settings = Settings; exports.onLoad = safeLoad; exports.onUnload = safeUnload; } } catch (e) { }
 	return d;
-})({}, vendetta.metro, vendetta.metro.common, vendetta.patcher, vendetta.ui.components,
-	vendetta.ui.toasts, vendetta.ui.assets, vendetta.plugin, vendetta.storage, vendetta.commands);
+})({});

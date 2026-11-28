@@ -36,10 +36,18 @@
 
 > ⚠️ CDN 链接带过期签名（约 24 小时），抓完尽快发出去；过期只能重抓。
 
+## 设置页里的「诊断」段
+
+若功能异常，设置页底部会列出每个运行时命名空间的解析结果（`metro=ok` / `plugin=MISSING` …）、
+`dispatcher=hooked`、以及模块级错误原文。出问题截这一段就能定位。
+
 ## 实现说明
 
 - 手写 Vendetta 格式 IIFE，无构建步骤：运行时通过全局 `vendetta` 拿
   `metro` / `patcher` / `plugin.storage` / `ui.components` / `ui.toasts` / `ui.assets`。
+- **不要把 `vendetta.*` 作为 IIFE 参数传入**：任一命名空间缺失会在模块求值阶段抛异常，
+  导致插件进入 error 状态、扳手变灰（这是踩过的坑，现在是模块内部惰性解析）。
+- 导出同时挂三处（返回对象 / `.default` / `module.exports`），兼容不同加载器。
 - `index.js` 由 `tools/build_plugin.py` 从 `plugin.template.js` 注入 id 列表并计算 `sha256` 写进
   `manifest.json`；**改模板后要重跑构建**（否则 hash 对不上，安装会被拒）。
 - 逻辑有离线测试：`node tools/test_plugin.js`（mock `vendetta`，覆盖字段名/值、粗体描述、多附件、非目标 id、无附件失败、缺失列表、清空共 7 项断言）。
