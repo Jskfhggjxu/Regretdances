@@ -64,6 +64,12 @@ end
 
 _G.RegretdancesUnload = function()
 	isScriptActive = false
+	-- 把相机还给真角色, 否则相机还挂在(即将销毁的)假角色头上
+	pcall(function()
+		local cam = Workspace.CurrentCamera
+		local realHum = originalCharacter and originalCharacter:FindFirstChildOfClass("Humanoid")
+		if cam and realHum and realHum.Health > 0 then cam.CameraSubject = realHum end
+	end)
 	hasReanimated = false
 	for _, conn in ipairs(Connections) do
 		if conn and typeof(conn) == "RBXScriptConnection" and conn.Connected then
@@ -73,7 +79,7 @@ _G.RegretdancesUnload = function()
 	table.clear(Connections)
 	clearToolConnections()
 	for _, obj in pairs(SoundService:GetChildren()) do
-		if obj:IsA("Sound") and (obj.Name:match("_RegretMusic$") or obj.Name == "RegretBackgroundMusic") then
+		if obj:IsA("Sound") and (obj.Name:match("_RegretMusic$") or obj.Name:match("_RegretMusicLoop$") or obj.Name == "RegretBackgroundMusic") then
 			pcall(function()
 				obj:Stop()
 				obj:Destroy()
@@ -203,6 +209,18 @@ end)
 
 
 do
+	-- 等角色真正就绪再装 reanimate 库: lib 第一行就是 local Character = Player.Character,
+	-- 角色没加载完(或已死)时它会直接报错退出, 只留下一个半成品假角色
+	local t0 = os.clock()
+	while isScriptActive and os.clock() - t0 < 10 do
+		local ch = LocalPlayer.Character
+		local hum = ch and ch:FindFirstChildOfClass("Humanoid")
+		if ch and ch.Parent and hum and hum.Health > 0 and ch:FindFirstChild("HumanoidRootPart") then break end
+		task.wait(0.1)
+	end
+end
+
+do
 	local genv = (getgenv and getgenv()) or _G
 	genv.GelatekHubConfig = genv.GelatekHubConfig or {}
 	genv.GelatekHubConfig["Permanent Death"]   = true
@@ -212,12 +230,13 @@ do
 	local ok, err = pcall(function()
 		loadstring(game:HttpGet("https://raw.githubusercontent.com/Jskfhggjxu/GelatekHub/refs/heads/main/src/lib/Reanimate.lua"))()
 	end)
+	-- "01_server" 只存在于 Noya 原本那个游戏里; 别的游戏是 nil, 不加 pcall 会直接掐死整个脚本
 	if not ok then
-    	game.ReplicatedStorage["01_server"]:FireServer("cmd", "-rs")
+		pcall(function() game.ReplicatedStorage["01_server"]:FireServer("cmd", "-rs") end)
 	else
     	task.spawn(function() 
         	task.wait(5.5)
-        	game.ReplicatedStorage["01_server"]:FireServer("cmd", "-net")
+        	pcall(function() game.ReplicatedStorage["01_server"]:FireServer("cmd", "-net") end)
         end)
 	end
 end
@@ -575,7 +594,17 @@ local function setupCharacter(targetChar, isDummy)
 	if isDummy then giveTools() end
 end
 
-local function checkAndSetupDummy(char)
+-- 接管是否真的完成: lib 的收尾必须做到 Player.Character = Figure(摇杆归属就看这一行)。
+-- 只看 "GelatekReanimate 存在" 不够: lib 中途报错会留下半成品——相机在假角色上、摇杆还在真角色上、
+-- 真角色被 lib 的 Align 钉在假角色身上(表现为"相机分离 + 动不了 + 两个身体叠在一起")。
+local function isTakeoverDone(dummy)
+	if not dummy or not dummy.Parent then return false end
+	local hum = dummy:FindFirstChildOfClass("Humanoid")
+	if not hum or hum.Health <= 0 then return false end
+	return LocalPlayer.Character == dummy
+end
+
+local function findDummyFor(char)
 	local dummy = workspace:FindFirstChild("GelatekReanimate")
 	if not dummy then
 		dummy = char:FindFirstChild("Model") or char:FindFirstChild("FlingReanimate") or char:FindFirstChild("Dummy")
@@ -584,12 +613,59 @@ local function checkAndSetupDummy(char)
 		local wsChar = Workspace:FindFirstChild(LocalPlayer.Name)
 		if wsChar and wsChar ~= char and wsChar:FindFirstChild("Humanoid") then dummy = wsChar end
 	end
-	if dummy then
+	return dummy
+end
+
+local function checkAndSetupDummy(char)
+	local dummy = findDummyFor(char)
+	if not dummy then return false end
+	if isTakeoverDone(dummy) then
 		hasReanimated = true
 		setupCharacter(dummy, true)
 		return true
 	end
+	-- 半成品: 只在 lib 已经走到收尾(真角色已被挂到假角色下面)时补最后一步,
+	-- 避免跟 lib 自己的初始化抢时序
+	if char and char.Parent == dummy then
+		pcall(function() LocalPlayer.Character = dummy end)
+		if isTakeoverDone(dummy) then
+			hasReanimated = true
+			setupCharacter(dummy, true)
+			return true
+		end
+	end
 	return false
+end
+
+-- 手动修复: 先尝试补接管, 补不上就回退成"普通跳舞"(真角色拿回控制, 拆掉半成品假角色)
+_G.RegretdancesRepairReanimate = function()
+	local dummy = workspace:FindFirstChild("GelatekReanimate")
+	if not dummy then return "no dummy" end
+	if isTakeoverDone(dummy) then
+		hasReanimated = true
+		setupCharacter(dummy, true)
+		return "already ok"
+	end
+	pcall(function() LocalPlayer.Character = dummy end)
+	task.wait(0.1)
+	if isTakeoverDone(dummy) then
+		hasReanimated = true
+		setupCharacter(dummy, true)
+		return "takeover fixed"
+	end
+	local real = originalCharacter or Workspace:FindFirstChild(LocalPlayer.Name)
+	pcall(function()
+		if real and real.Parent == dummy then real.Parent = Workspace end
+		if real then LocalPlayer.Character = real end
+	end)
+	hasReanimated = false
+	task.wait(0.1)
+	pcall(function() dummy:Destroy() end)
+	if real then
+		originalCharacter = real
+		setupCharacter(real, false)
+	end
+	return "rolled back to normal mode"
 end
 
 local function waitForReanimateAndGiveTools(char)
@@ -614,7 +690,8 @@ local function waitForReanimateAndGiveTools(char)
 		end
 		if not isScriptActive then return end
 		if not found then
-			hasReanimated = true
+			-- 没有可用的假角色: 老老实实走"普通跳舞"模式(animating 真角色), 不要假装已复现
+			hasReanimated = false
 			giveTools()
 		end
 	end)
@@ -760,7 +837,9 @@ table.insert(Connections, RunService.PreSimulation:Connect(function(dt)
 			joint.Transform = CurrentTransforms[partName]
 		end
 	end
-	if headPart and Workspace.CurrentCamera and Workspace.CurrentCamera.CameraSubject ~= headPart then
+	-- 只把相机钉在我们真正操控的身体上; 半成品 reanimate 时绝不劫持相机(否则相机跟角色分离)
+	if headPart and Workspace.CurrentCamera and currentCharacter == LocalPlayer.Character
+		and Workspace.CurrentCamera.CameraSubject ~= headPart then
 		Workspace.CurrentCamera.CameraSubject = headPart
 	end
 end))
